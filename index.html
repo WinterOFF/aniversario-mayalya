@@ -1,0 +1,3230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAYA #23 — Edição Especial de Aniversário</title>
+
+  <!-- Google Fonts: Fraunces (editorial display), Plus Jakarta Sans (clean readable body), Space Mono (roster tags & codes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['Space Mono', 'monospace'],
+          },
+          colors: {
+            sakura: {
+              50: '#FFF8FA',
+              100: '#FFEBF2',
+              200: '#FFD4E3',
+              300: '#FFB3CE',
+              400: '#FF85B3',
+              500: '#F45B96',
+              600: '#D93B78',
+            },
+            cream: '#FFFDFB',
+            ink: '#1C151A',
+            graphite: '#4A3F47',
+          },
+          boxShadow: {
+            roster: '5px 5px 0px #1C151A',
+            rosterSm: '3px 3px 0px #1C151A',
+            rosterLg: '8px 8px 0px #1C151A',
+            pinkGlow: '0 10px 30px -8px rgba(244, 91, 150, 0.32)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- React 18 & ReactDOM 18 via CDN + Babel Standalone -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    /* Editorial & Fighter-Roster Custom Styles */
+    :root {
+      --ink: #1c151a;
+      --sakura-bg: #fff8fa;
+      --cream-bg: #fffdfb;
+      --pink-bubble: #ff85b3;
+      --pink-pastel: #ffd4e3;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--sakura-bg);
+      color: var(--ink);
+    }
+
+    body {
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 212, 227, 0.55) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(255, 179, 206, 0.4) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(255, 235, 242, 0.75) 0%, transparent 55%),
+        #fff8fa;
+    }
+
+    /* Subtle scrapbook dot grid pattern */
+    .scrapbook-dots {
+      background-image: radial-gradient(rgba(28, 21, 26, 0.12) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    /* Fighter roster angled badge & chamfered frame */
+    .roster-chamfer {
+      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+    }
+
+    .roster-tag-slant {
+      clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    }
+
+    /* Washi tape decorative strip */
+    .washi-tape {
+      background: linear-gradient(135deg, rgba(255, 179, 206, 0.85), rgba(255, 212, 227, 0.85));
+      box-shadow: 0 2px 6px rgba(28, 21, 26, 0.08);
+      backdrop-filter: blur(2px);
+    }
+
+    /* Stamp aesthetic */
+    .ink-stamp {
+      border: 2.5px dashed #1c151a;
+      transform: rotate(-4deg);
+    }
+
+    /* 3D Card Flip for Photo Mural */
+    .perspective-1200 {
+      perspective: 1200px;
+    }
+
+    .preserve-3d {
+      transform-style: preserve-3d;
+    }
+
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    /* Keyframe animations */
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-7px) rotate(1.5deg);
+      }
+    }
+
+    @keyframes hopReaction {
+      0% { transform: scale(1) translateY(0) rotate(0deg); }
+      30% { transform: scale(1.22) translateY(-14px) rotate(-10deg); }
+      60% { transform: scale(0.95) translateY(-4px) rotate(8deg); }
+      100% { transform: scale(1) translateY(0) rotate(0deg); }
+    }
+
+    @keyframes envelopePulse {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-5px) scale(1.02); }
+    }
+
+    @keyframes riseBubbleOverlay {
+      0% {
+        transform: translateY(105vh) scale(0.55);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.88;
+      }
+      85% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(-15vh) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    .animate-hop {
+      animation: hopReaction 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .animate-envelope {
+      animation: envelopePulse 3s ease-in-out infinite;
+    }
+
+    .ocean-bubble-rise {
+      animation: riseBubbleOverlay var(--dur, 3.2s) ease-in forwards;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fff8fa;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ffb3ce;
+      border: 2px solid #fff8fa;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f45b96;
+    }
+  </style>
+</head>
+<body class="font-sans text-ink antialiased selection:bg-sakura-300 selection:text-ink">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef, useCallback, useMemo } = React;
+
+    // =========================================================================
+    // 6. CONFIGURAÇÃO CENTRALIZADA (CONFIG_MAYA)
+    // Edite facilmente textos, links, imagens, enigmas, Discord e vale-presente!
+    // =========================================================================
+    const CONFIG_MAYA = {
+      nome: "Maya",
+      diaAniversario: "23",
+      subtituloPasse: "CAMINHO DE ANIVERSÁRIO   ",
+      fraseEntrada:
+        "Espero que goste do que eu preparei para você, foram mais de 20 dias desenvolvendo esse site só para hoje.",
+      botaoEntrar: "Iniciar!",
+
+      // Mídia local (para GitHub Pages, coloque os arquivos na mesma pasta do index.html)
+      musicUrl: "./nicole-kidman.mp3",
+      musicTitle: "Nicole Kidman — ADÉLA",
+      welcomeVideoUrl: "./video-boas-vindas.mp4",
+      welcomeVideoLabel: "Vídeo de Boas-Vindas Especial",
+      welcomeVideoFallbackNote:
+        "...",
+
+      // Imagens reais (com fallback ilustrado automático caso o link falhe ou bloqueie hotlink)
+      images: {
+        marinCasual:
+          "https://i.pinimg.com/736x/91/08/82/9108824f090f71fbfe27ca6d4c777e96.jpg",
+        marinCosplay:
+          "https://i.pinimg.com/736x/b1/78/22/b1782215ad4a9340e7699f32adf8119c.jpg",
+        fragrantFlower:
+          "https://i.pinimg.com/736x/b9/69/ea/b969ea64c8c67da55f131b7daee162e3.jpg",
+        ariel:
+          "https://i.pinimg.com/1200x/f4/fb/31/f4fb31a11ad540c51707549a9dae7f00.jpg",
+        anran:
+          "https://i.pinimg.com/736x/db/45/4a/db454aa1aa3ab06d294b84d9fc6f4e9c.jpg",
+        juno:
+          "https://i.pinimg.com/736x/48/ce/b3/48ceb3fb11682d755cd31f19984912ae.jpg",
+        mercy:
+          "https://i.pinimg.com/736x/c6/d1/93/c6d193fdf887ba31ea1ad3f0a18d851e.jpg",
+        mural: [
+          {
+            id: "m1",
+            tag: "FELIZ",
+            titulo: "Aniversário",
+            legenda: "Dia 23 é oficial: o momento é seu!",
+            verso:
+              "Que este ano de vida seja repleto de surpresas boas para lhe mostrar que és incrível. Você merece o mundo!",
+            img: "https://i.pinimg.com/1200x/b0/d5/41/b0d5416bde8ce76cf56f5e9d52b2b116.jpg",
+          },
+          {
+            id: "m2",
+            tag: "ANIVERÁRIO",
+            titulo: "Voz",
+            legenda: "Que tal conversar?",
+            verso:
+              "Como posso dizer, sua voz é sensacional, é uma das poucas que não me canso de escutar (realmente, outras me dão cansaço)",
+            img: "https://i.pinimg.com/736x/d2/e3/ff/d2e3ffa680c378a799d8ac6426698e00.jpg",
+          },
+          {
+            id: "m3",
+            tag: "MAYA",
+            titulo: "Personalidade",
+            legenda: "Não sei se preciso me aprofundar muito.",
+            verso:
+              "Que você continue sendo quem é. Obrigado por ser essa mulher que me alegra todos os dias!",
+            img: "https://i.pinimg.com/1200x/1f/cc/52/1fcc523071ca69feec0429b62e94023d.jpg",
+          },
+          {
+            id: "m4",
+            tag: "<3",
+            titulo: "Vai um overzinho?",
+            legenda: "Você tá melhorando muito, espero que apareça um teclado novo",
+            verso:
+              "AAAAAAAAAAAA não sei o que colocar, já te elogiei demais",
+            img: "https://i.pinimg.com/1200x/d4/f0/3e/d4f03e09f4f838c6ebf24dd7d23ce42d.jpg",
+          },
+        ],
+      },
+
+      // Estação 1: Carta Caída no Chão
+      carta: {
+        seloTexto: "PARA MAYA • DIA 23",
+        remetente: "De um amigo que gosta muito de você",
+        assunto: "Uma cartinha achada bem no meio do caminho...",
+        paragrafos: [
+          "Oi, Maya! Se você achou essa carta caída bem aqui no início do caminho, já sabe que preparei um textinho muito especial para você.",
+          "Eu quis montar este cantinho em rosa e branco misturando as coisas que têm a tua cara: o brilho, a espontaneidade, a felicidade de estar com você. Tudo que faz parte de ti, me faz ter interesse, tanto as boas, quanto as ruins, quem sabe eu me explano daqui uns meses. ",
+          "Aproveitando esse espaço, obrigado por me fazer rir, por me escutar, me ajudar, contar comigo para falar das coisas mais absurdas, sejam elas tristes ou serelepes. Infelizmente eu não sei como lhe elogiar sem parecer que estou dando em cima de você, então, só aceite que você é fascinante. Você tem essa leveza traz paz, mas ao mesmo tempo um senso de humor incrível. Sua voz tem um jeito de me prender na conversa etransmite uma sinceridade que é rara hoje em dia, você sabe bem. Você é, genuinamente, a pessoa mais interessante com quem eu converso.",
+          "Bem, tive que usar palavras meio clichês kkkkkkk. Nada do que eu falei é mentira, no fundo você sabe que você é extraordinária. Espero que você goste de tudo que eu preparei, a maioria eu tive que aprender, desde o vídeo até como criar esse site, demorou um tempinho, mas tenho certeza que vai valer todo meu esforço. Mais uma vez, você é uma mulher admirável, nunca deixe comentários ruins te abalarem!",
+          "Vai descendo o site no seu tempo, clica nas coisas, joga os minigames, acha as 8 carinhas escondidas e, se quiser ir além, preparei uma brincadeira de detetive para você e, assim, se quiser ter seu presente, vai ter que passar desse joguinho!",
+        ],
+        fechamento: "Feliz aniversário, Maya! Que esse novo ano seja incrível do começo ao fim.",
+      },
+
+      // Estação 2: Concha do Oceano (Ariel)
+      concha: {
+        titulo: "A Concha do Oceano",
+        subtitulo: "Acho que algo está lhe esperando, Lyalya, pode apertar?",
+        mensagem:
+          "Pode se dizer que eu assisti a pequena sereia só por sua causa. Uau, você realmente é especial pra mim, quem diria que eu estaria me submetendo a assistir desenhos novamente só para conhecer melhor uma pessoa kkkkkkkk. Brincadeiras à parte, tive que assistir, queria te conhecer mais e entender um pouco mais dos seus gostos :)",
+      },
+
+      // Estação 3: Marin Kitagawa & Fragrant Flower
+      marin: {
+        numero: "#01",
+        nome: "Marin Kitagawa",
+        anime: "Sono Bisque Doll",
+        funcao: "Sapequinha",
+        descricaoCasual:
+          "Bom, sua personagem favorita até onde eu sei. Acredita que até hoje nunca assisti esse anime? Ainda vou assistir só por sua causa e entender o motivo de você gostar tanto dela! :)",
+        descricaoCosplay:
+          "Só reforçando que você é muito linda, tanto em aparência, quanto em personalidade. Hehe >:)",
+      },
+      fragrantFlower: {
+        numero: "#02",
+        nome: "Confeitaria & Bolos",
+        anime: "The Fragrant Flower",
+        funcao: "Santinha",
+        descricao:
+          "Eu precisava de alguma anime que tivesse um bolinho, então nada melhor do que a Kaoruko para lhe presentear com um bolinho fictício, né? Eu não consigo te dar um bolo de verdadeKKKKKKK ",
+        destaqueDoce: "Especial do Dia 23: Bolo de Morango com Chantilly (Não sei qual seu bolinho favorito, você já fez tantos)",
+      },
+
+      // Estação 4: Overwatch Roster
+      overwatch: [
+        {
+          numero: "#03",
+          heroi: "Juno",
+          funcao: "SUPORTE OU DPS?",
+          tag: "Juno maldita!! ",
+          frase: "Muito bom te ver jogar de Juno, você é uma ótima DPS! KKKKK",
+          key: "juno",
+        },
+        {
+          numero: "#04",
+          heroi: "Mercy",
+          funcao: "SUPORTE",
+          tag: "ANJO & CUIDADO",
+          frase: "Quando você trocar seu teclado, quero meu pocket!!",
+          key: "mercy",
+        },
+        {
+          numero: "#05",
+          heroi: "Anran",
+          funcao: "DPS",
+          tag: "Vai passarinho!",
+          frase: "Sempre é muito divertido te ver jogando de Anran!",
+          key: "anran",
+        },
+      ],
+
+      // Estação 6: Cofre com Senha (23)
+      cofre: {
+        senha: "23",
+        dica: "O dia mais importante desse mês! NÃO É O NATAL (2 dígitos).",
+        mensagemSecreta:
+          "Como assim você conseguiu abrir o cofre???? Bem, se insiste em saber o que tem escrito, vamos lá: Eu nunca me apresentei, não é? Eu me chamo Glaudionor, tenho 17 anos e irei fazer 18 no dia 12/01/2027. Eu gosto de roxo, preto, branco, azul e vermelho. Minha comida favorita é pudim. Eu tenho alguns probleminhas clínicos. Já namorei 2 vezes, mas nenhuma deu certo. Eu faço Jiu-Jitsu há um tempinho. Já andei de skate, já fui jogador de vôlei, artista, youtuber e agora estou criando coragem para fazer covers de música geek. Há, eu quero me tornar professor de matemática, espero que eu passe na federal. Eu escuto um pouco de tudo, mas o principal são músicas geek. Acho que é isso, a maioria você já sabe, mas não custou dizer novamente.",
+      },
+
+      // Seção 8: Easter Egg "Modo Detetive" (Site -> Discord -> Raspadinha)
+      detetive: {
+        enigmas: [
+          {
+            id: "e1",
+            numero: "ENIGMA 01",
+            pista:
+              "Talvez a DPS que você mais tenha jogado no Overwatch.",
+            dica: "Começa com A e tem 5 letras.",
+            respostasAceitas: ["anran"],
+          },
+          {
+            id: "e2",
+            numero: "ENIGMA 02",
+            pista:
+              "A personagem de seu filme favorito.",
+            dica: "Filme clássico da Disney: A Pequena Sereia.",
+            respostasAceitas: ["ariel", "a pequena sereia", "pequena sereia"],
+          },
+          {
+            id: "e3",
+            numero: "ENIGMA 03",
+            pista:
+              "A artista por trás da música 'Ain't In L.A'.",
+            dica: "Escreve-se com acento agudo no E.",
+            respostasAceitas: ["adela", "adéla"],
+          },
+          {
+            id: "e4",
+            numero: "ENIGMA 04",
+            pista:
+              "A protagonista radiante de Sono Bisque Doll, fã de cosplay e cheia de personalidade.",
+            dica: "Primeiro nome dela (ou nome completo).",
+            respostasAceitas: ["marin", "marin kitagawa", "kitagawa"],
+          },
+        ],
+        discordInviteUrl: "https://discord.gg/jHtr9ht6",
+        discordInstrucoes:
+          "Você decifrou os 4 enigmas do site! Entre no servidor secreto do Discord, siga as pistas deixadas pelos canais de aniversário e descubra a Palavra-Chave Final para liberar o prêmio, Lyalya!!",
+        discordKeyword: "amor",
+        discordKeywordHint: "Que tal um pequeno roleplay? Faz tempo que você não faz, não é?",
+        raspadinha: {
+          seloTopo: "VALE-PRESENTE OFICIAL • MAYA #23",
+          titulo: "SURPRESA DESBLOQUEADA!",
+          premioPrincipal: "Vale-Presente Especial de Aniversário da Maya",
+          descricaoPremio:
+            "Válido para um presente/mimo escolhido especialmente para você + comemoração do Dia 23. Tire um print desta tela e mande lá no chat!",
+          codigoResgate: "GIFTCARD-1050ROBUX",
+          instrucaoRaspar: "Passe o dedo (no celular) sobre a área prateada/rosa para raspar!",
+        },
+      },
+
+      // Atalhos secretos de teclado ("maya", "marin") e clique 5x no "23"
+      atalhosSecretos: {
+        maya: "ATALHO 'MAYA' ATIVADO! Chuva de confetes rosa & branco para a aniversariante do dia 23!",
+        marin: "MODO MARIN ATIVADO! Brilho extra, estilo lá nas alturas e confetes na tela!",
+        cincoVezes23: "5x '23' DESBLOQUEADO! Número da sorte da Maya confirmado com chuva de confetes!",
+      },
+    };
+
+    // =========================================================================
+    // UTILITÁRIO: Normalização de texto (ignora maiúsculas, espaços e acentos)
+    // =========================================================================
+    function normalizeAnswer(str = "") {
+      return str
+        .toString()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, " ");
+    }
+
+    // =========================================================================
+    // SINTETIZADOR DE ÁUDIO VIA WEB AUDIO API (Sem arquivos externos de SFX)
+    // =========================================================================
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+      }
+
+      ensureContext() {
+        if (this.muted) return null;
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            this.ctx = new AudioCtx();
+          }
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+      }
+
+      playClick() {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(620, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.06);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.075);
+      }
+
+      playLetterBreak() {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        // Soft rustle + warm chime chord
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          const start = now + idx * 0.065;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(0.08, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.46);
+        });
+      }
+
+      playBubbleChime() {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = [440, 554.37, 659.25, 880, 1108.73];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          const t = now + i * 0.08;
+          osc.frequency.setValueAtTime(freq * 0.85, t);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.25, t + 0.14);
+          gain.gain.setValueAtTime(0.075, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.23);
+        });
+      }
+
+      playHitChime(pitchMultiplier = 1) {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(587.33 * pitchMultiplier, now);
+        osc.frequency.exponentialRampToValueAtTime(987.77 * pitchMultiplier, now + 0.12);
+        gain.gain.setValueAtTime(0.09, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.17);
+      }
+
+      playVaultUnlock() {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const seq = [440, 554.37, 659.25, 880];
+        seq.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          const t = now + idx * 0.09;
+          osc.frequency.setValueAtTime(f, t);
+          gain.gain.setValueAtTime(0.09, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.33);
+        });
+      }
+
+      playPOTG() {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        // Bright hero fanfare motif
+        const fanfare = [
+          { f: 523.25, t: 0.0, d: 0.14 },
+          { f: 659.25, t: 0.12, d: 0.14 },
+          { f: 783.99, t: 0.24, d: 0.16 },
+          { f: 1046.5, t: 0.4, d: 0.42 },
+          { f: 987.77, t: 0.62, d: 0.14 },
+          { f: 1046.5, t: 0.76, d: 0.55 },
+        ];
+        fanfare.forEach((n) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          const start = now + n.t;
+          osc.frequency.setValueAtTime(n.f, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(0.11, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + n.d);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + n.d + 0.02);
+        });
+      }
+    }
+
+    const sfx = new SoundEngine();
+
+    // =========================================================================
+    // ARTE ILUSTRADA DE FALLBACK (SVG embutido caso URL externa falhe)
+    // =========================================================================
+    function CharacterFallbackArt({ variant = "marin", label = "MAYA" }) {
+      const palettes = {
+        marin: { bg1: "#FFD4E3", bg2: "#FFF8FA", accent: "#F45B96", badge: "MARIN • #01" },
+        cosplay: { bg1: "#FF85B3", bg2: "#FFEBF2", accent: "#1C151A", badge: "COSPLAY MODE" },
+        cake: { bg1: "#FFEBF2", bg2: "#FFFDFB", accent: "#D93B78", badge: "CONFEITARIA" },
+        ariel: { bg1: "#FFD4E3", bg2: "#EBF9FF", accent: "#F45B96", badge: "OCEANO • #23" },
+        juno: { bg1: "#FFD4E3", bg2: "#FFFDFB", accent: "#F45B96", badge: "JUNO • SUPORTE" },
+        mercy: { bg1: "#FFFDFB", bg2: "#FFD4E3", accent: "#D93B78", badge: "MERCY • SUPORTE" },
+        anran: { bg1: "#FFB3CE", bg2: "#FFF8FA", accent: "#1C151A", badge: "ANRAN • DPS" },
+      };
+      const p = palettes[variant] || palettes.marin;
+
+      return (
+        <div
+          className="w-full h-full flex flex-col items-center justify-center p-4 select-none relative overflow-hidden"
+          style={{ background: `linear-gradient(155deg, ${p.bg1} 0%, ${p.bg2} 100%)` }}
+        >
+          <svg
+            viewBox="0 0 220 220"
+            className="w-36 h-36 sm:w-44 sm:h-44 drop-shadow-[3px_3px_0px_#1C151A]"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="110" cy="110" r="82" fill="#FFFFFF" stroke="#1C151A" strokeWidth="3.5" />
+            <circle cx="110" cy="110" r="68" stroke="#FFB3CE" strokeWidth="2.5" strokeDasharray="6 6" />
+            {/* Cute stylized emblem */}
+            <path
+              d="M110 56 C132 56, 148 74, 148 98 C148 126, 126 150, 110 162 C94 150, 72 126, 72 98 C72 74, 88 56, 110 56 Z"
+              fill={p.bg1}
+              stroke="#1C151A"
+              strokeWidth="3.5"
+            />
+            <circle cx="93" cy="96" r="5" fill="#1C151A" />
+            <circle cx="127" cy="96" r="5" fill="#1C151A" />
+            <circle cx="91" cy="94" r="1.8" fill="#FFFFFF" />
+            <circle cx="125" cy="94" r="1.8" fill="#FFFFFF" />
+            <ellipse cx="83" cy="106" rx="7" ry="4" fill="#FF85B3" opacity="0.7" />
+            <ellipse cx="137" cy="106" rx="7" ry="4" fill="#FF85B3" opacity="0.7" />
+            <path
+              d="M99 114 Q110 125 121 114"
+              stroke="#1C151A"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
+            <path
+              d="M110 34 L114 45 L125 49 L114 53 L110 64 L106 53 L95 49 L106 45 Z"
+              fill={p.accent}
+              stroke="#1C151A"
+              strokeWidth="2"
+            />
+          </svg>
+          <span className="mt-2 font-mono text-xs font-bold uppercase tracking-wider px-2.5 py-1 bg-white border-2 border-ink rounded-full text-ink">
+            {p.badge} • {label}
+          </span>
+        </div>
+      );
+    }
+
+    function SmartImage({ src, alt, variant, className = "" }) {
+      const [failed, setFailed] = useState(false);
+
+      useEffect(() => {
+        setFailed(false);
+      }, [src]);
+
+      if (failed || !src) {
+        return (
+          <div className={className}>
+            <CharacterFallbackArt variant={variant} label={alt} />
+          </div>
+        );
+      }
+
+      return (
+        <div className={`relative overflow-hidden ${className}`}>
+          <img
+            src={src}
+            alt={alt}
+            loading="lazy"
+            onError={() => setFailed(true)}
+            className="w-full h-full object-cover object-top transition-transform duration-500"
+          />
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // CANVAS DE FUNDO: PÉTALAS DE SAKURA, ESTRELAS/BRILHOS E BOLHAS ROSA & BRANCO
+    // =========================================================================
+    function AmbientBackgroundCanvas() {
+      const canvasRef = useRef(null);
+
+      useEffect(() => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        let animId;
+
+        const resize = () => {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        };
+        resize();
+        window.addEventListener("resize", resize);
+
+        const count = Math.min(48, Math.max(24, Math.floor(window.innerWidth / 34)));
+        const types = ["petal", "star", "bubble"];
+
+        const particles = Array.from({ length: count }, (_, i) => {
+          const type = types[i % types.length];
+          return {
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            size:
+              type === "bubble"
+                ? 5 + Math.random() * 11
+                : type === "star"
+                ? 4 + Math.random() * 6
+                : 6 + Math.random() * 8,
+            speedY:
+              type === "bubble"
+                ? -(0.45 + Math.random() * 0.85)
+                : 0.45 + Math.random() * 0.95,
+            speedX: (Math.random() - 0.5) * 0.7,
+            rot: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.025,
+            swayPhase: Math.random() * Math.PI * 2,
+            type,
+            color:
+              type === "bubble"
+                ? i % 2 === 0
+                  ? "rgba(255, 255, 255, 0.72)"
+                  : "rgba(255, 179, 206, 0.55)"
+                : i % 3 === 0
+                ? "rgba(244, 91, 150, 0.42)"
+                : i % 2 === 0
+                ? "rgba(255, 133, 179, 0.52)"
+                : "rgba(255, 255, 255, 0.85)",
+          };
+        });
+
+        const drawPetal = (p) => {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.strokeStyle = "rgba(28, 21, 26, 0.14)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(0, -p.size);
+          ctx.bezierCurveTo(p.size * 0.9, -p.size * 0.4, p.size * 0.8, p.size * 0.7, 0, p.size);
+          ctx.bezierCurveTo(-p.size * 0.8, p.size * 0.7, -p.size * 0.9, -p.size * 0.4, 0, -p.size);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        };
+
+        const drawStar = (p) => {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          for (let i = 0; i < 4; i++) {
+            const angle = (i * Math.PI) / 2;
+            ctx.lineTo(Math.cos(angle) * p.size * 1.35, Math.sin(angle) * p.size * 1.35);
+            ctx.lineTo(
+              Math.cos(angle + Math.PI / 4) * (p.size * 0.42),
+              Math.sin(angle + Math.PI / 4) * (p.size * 0.42)
+            );
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        };
+
+        const drawBubble = (p) => {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+          ctx.strokeStyle = "rgba(244, 91, 150, 0.45)";
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+          // Tiny highlight
+          ctx.beginPath();
+          ctx.arc(p.x - p.size * 0.32, p.y - p.size * 0.32, p.size * 0.22, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+          ctx.fill();
+          ctx.restore();
+        };
+
+        const render = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          for (const p of particles) {
+            p.swayPhase += 0.018;
+            p.x += p.speedX + Math.sin(p.swayPhase) * 0.35;
+            p.y += p.speedY;
+            p.rot += p.rotSpeed;
+
+            if (p.speedY > 0 && p.y > canvas.height + 24) {
+              p.y = -24;
+              p.x = Math.random() * canvas.width;
+            } else if (p.speedY < 0 && p.y < -24) {
+              p.y = canvas.height + 24;
+              p.x = Math.random() * canvas.width;
+            }
+
+            if (p.x > canvas.width + 24) p.x = -24;
+            if (p.x < -24) p.x = canvas.width + 24;
+
+            if (p.type === "petal") drawPetal(p);
+            else if (p.type === "star") drawStar(p);
+            else drawBubble(p);
+          }
+
+          animId = requestAnimationFrame(render);
+        };
+
+        render();
+        return () => {
+          cancelAnimationFrame(animId);
+          window.removeEventListener("resize", resize);
+        };
+      }, []);
+
+      return (
+        <canvas
+          ref={canvasRef}
+          aria-hidden="true"
+          className="fixed inset-0 pointer-events-none z-0"
+        />
+      );
+    }
+
+    // =========================================================================
+    // CANVAS DE CONFETES ROSA & BRANCO (Easter eggs, cliques, descobertas)
+    // =========================================================================
+    function ConfettiBurstCanvas({ triggerKey }) {
+      const canvasRef = useRef(null);
+
+      useEffect(() => {
+        if (!triggerKey) return;
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const colors = ["#FF85B3", "#FFD4E3", "#F45B96", "#FFFFFF", "#FFB3CE"];
+        const pieces = Array.from({ length: 110 }, () => ({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 140,
+          w: 7 + Math.random() * 8,
+          h: 5 + Math.random() * 6,
+          vx: (Math.random() - 0.5) * 5,
+          vy: 2.5 + Math.random() * 4.5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.2,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1,
+        }));
+
+        let frame;
+        const step = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          let alive = 0;
+          for (const c of pieces) {
+            c.x += c.vx;
+            c.y += c.vy;
+            c.vy += 0.05;
+            c.rot += c.vRot;
+            if (c.y > canvas.height * 0.78) {
+              c.alpha -= 0.025;
+            }
+            if (c.alpha > 0 && c.y < canvas.height + 40) {
+              alive++;
+              ctx.save();
+              ctx.globalAlpha = Math.max(0, c.alpha);
+              ctx.translate(c.x, c.y);
+              ctx.rotate(c.rot);
+              ctx.fillStyle = c.color;
+              ctx.strokeStyle = "rgba(28, 21, 26, 0.22)";
+              ctx.lineWidth = 1;
+              ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+              ctx.strokeRect(-c.w / 2, -c.h / 2, c.w, c.h);
+              ctx.restore();
+            }
+          }
+          if (alive > 0) {
+            frame = requestAnimationFrame(step);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+          }
+        };
+
+        step();
+        return () => cancelAnimationFrame(frame);
+      }, [triggerKey]);
+
+      return (
+        <canvas
+          ref={canvasRef}
+          aria-hidden="true"
+          className="fixed inset-0 pointer-events-none z-50"
+        />
+      );
+    }
+
+    // =========================================================================
+    // OVERLAY DE BOLHAS DO OCEANO (Estação Concha da Ariel)
+    // =========================================================================
+    function OceanBubblesOverlay({ burstId }) {
+      const bubbles = useMemo(() => {
+        if (!burstId) return [];
+        return Array.from({ length: 28 }, (_, idx) => ({
+          id: `${burstId}-${idx}`,
+          left: `${4 + ((idx * 17) % 92)}%`,
+          size: 18 + ((idx * 13) % 38),
+          delay: `${(idx % 7) * 0.14}s`,
+          dur: `${2.5 + (idx % 5) * 0.45}s`,
+          isPink: idx % 2 === 0,
+        }));
+      }, [burstId]);
+
+      if (!burstId) return null;
+
+      return (
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 pointer-events-none z-40 overflow-hidden"
+        >
+          {bubbles.map((b) => (
+            <div
+              key={b.id}
+              style={{
+                left: b.left,
+                width: `${b.size}px`,
+                height: `${b.size}px`,
+                animationDelay: b.delay,
+                "--dur": b.dur,
+                background: b.isPink
+                  ? "radial-gradient(circle at 30% 30%, rgba(255,255,255,0.92), rgba(255,133,179,0.52))"
+                  : "radial-gradient(circle at 30% 30%, rgba(255,255,255,0.96), rgba(255,212,227,0.45))",
+                border: "1.5px solid rgba(255, 255, 255, 0.9)",
+                boxShadow: "inset 0 0 8px rgba(244, 91, 150, 0.25)",
+              }}
+              className="ocean-bubble-rise absolute bottom-0 rounded-full"
+            />
+          ))}
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 8 CARINHAS ESCONDIDAS (EASTER EGGS VISUAIS — CONTADOR X/8)
+    // =========================================================================
+    const HIDDEN_FACES_LIST = [
+      {
+        id: "face-1",
+        shape: "cat",
+        label: "Gatinho #1",
+        note: "Miau! Você achou o gatinho #1 no topo! Dia 23 = 100% de fofura.",
+      },
+      {
+        id: "face-2",
+        shape: "star",
+        label: "Estrelinha #2",
+        note: "Estrelinha achada perto da carta! Que o seu dia brilhe bastante.",
+      },
+      {
+        id: "face-3",
+        shape: "shell",
+        label: "Conchinha #3",
+        note: "Conchinha do mar da Ariel! O oceano mandou um oi.",
+      },
+      {
+        id: "face-4",
+        shape: "cat",
+        label: "Gatinho #4",
+        note: "Miau da confeitaria! Tem bolo e morango por perto.",
+      },
+      {
+        id: "face-5",
+        shape: "star",
+        label: "Estrelinha #5",
+        note: "Estrelinha orbital da Juno! Impulso de sorte ativado.",
+      },
+      {
+        id: "face-6",
+        shape: "shell",
+        label: "Conchinha #6",
+        note: "Conchinha secreta perto dos minigames! Jogando bem aí?",
+      },
+      {
+        id: "face-7",
+        shape: "cat",
+        label: "Gatinho #7",
+        note: "Gatinho guardião do cofre 23! A senha você já sabe...",
+      },
+      {
+        id: "face-8",
+        shape: "star",
+        label: "Estrelinha #8",
+        note: "Última estrelinha! Você completou as 8 carinhas escondidas!",
+      },
+    ];
+
+    function HiddenFaceButton({ faceId, foundSet, onDiscover }) {
+      const [hopKey, setHopKey] = useState(0);
+      const spec = HIDDEN_FACES_LIST.find((f) => f.id === faceId) || HIDDEN_FACES_LIST[0];
+      const isFound = foundSet.includes(faceId);
+
+      const handleClick = (e) => {
+        e.stopPropagation();
+        setHopKey((k) => k + 1);
+        onDiscover(spec);
+      };
+
+      return (
+        <button
+          type="button"
+          key={hopKey}
+          onClick={handleClick}
+          aria-label={`Carinha escondida: ${spec.label}`}
+          title={isFound ? `${spec.label} (já achada — clique de novo!)` : `Carinha escondida (${spec.label})`}
+          className={`group relative inline-flex items-center justify-center w-11 h-11 rounded-full border-2 border-ink transition-transform cursor-pointer select-none animate-hop ${
+            isFound
+              ? "bg-sakura-300 shadow-rosterSm"
+              : "bg-white/95 hover:bg-sakura-100 shadow-rosterSm"
+          }`}
+        >
+          {spec.shape === "cat" && (
+            <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none">
+              <path d="M7 14L10 6L16 11H20L26 6L29 14" fill="#FFB3CE" stroke="#1C151A" strokeWidth="2.2" strokeLinejoin="round" />
+              <circle cx="18" cy="20" r="9.5" fill="#FFFDFB" stroke="#1C151A" strokeWidth="2.2" />
+              <circle cx="14.5" cy="19" r="1.6" fill="#1C151A" />
+              <circle cx="21.5" cy="19" r="1.6" fill="#1C151A" />
+              <path d="M16 22.5Q18 25 20 22.5" stroke="#F45B96" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+          )}
+          {spec.shape === "star" && (
+            <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none">
+              <path
+                d="M18 4L21.8 12.6L31 13.6L24 19.8L26.2 29L18 24.2L9.8 29L12 19.8L5 13.6L14.2 12.6L18 4Z"
+                fill="#FF85B3"
+                stroke="#1C151A"
+                strokeWidth="2.2"
+                strokeLinejoin="round"
+              />
+              <circle cx="15" cy="17" r="1.5" fill="#1C151A" />
+              <circle cx="21" cy="17" r="1.5" fill="#1C151A" />
+              <path d="M16.2 20.5Q18 22 19.8 20.5" stroke="#1C151A" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+          )}
+          {spec.shape === "shell" && (
+            <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none">
+              <path
+                d="M18 7C10.5 7 6 12.5 6 19C6 23.5 10.5 27 14 28H22C25.5 27 30 23.5 30 19C30 12.5 25.5 7 18 7Z"
+                fill="#FFD4E3"
+                stroke="#1C151A"
+                strokeWidth="2.2"
+              />
+              <path d="M18 9V27M12 11L15.5 27M24 11L20.5 27" stroke="#F45B96" strokeWidth="1.8" strokeLinecap="round" />
+              <circle cx="15" cy="18" r="1.4" fill="#1C151A" />
+              <circle cx="21" cy="18" r="1.4" fill="#1C151A" />
+            </svg>
+          )}
+          {isFound && (
+            <span
+              aria-hidden="true"
+              className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-sakura-500 border border-ink text-[10px] text-white font-bold flex items-center justify-center"
+            >
+              ✓
+            </span>
+          )}
+        </button>
+      );
+    }
+
+    // =========================================================================
+    // TELA DE ENTRADA (PASSE ESPECIAL PARA DESBLOQUEAR ÁUDIO)
+    // =========================================================================
+    function EntryScreen({ onEnter }) {
+      return (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-sakura-50/95 backdrop-blur-md">
+          <div className="relative w-full max-w-xl bg-cream border-[3px] border-ink rounded-3xl p-6 sm:p-10 shadow-rosterLg scrapbook-dots">
+            {/* Washi tape top */}
+            <div className="washi-tape absolute -top-3.5 left-1/2 -translate-x-1/2 w-36 h-7 rounded-sm border border-ink/25 rotate-[-1.5deg]" />
+
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <span className="roster-tag-slant inline-block bg-sakura-300 text-ink font-mono text-xs font-bold uppercase px-3.5 py-1 border-2 border-ink">
+                {CONFIG_MAYA.subtituloPasse}
+              </span>
+              <span className="font-mono text-xs font-bold bg-white px-2.5 py-1 rounded-full border-2 border-ink">
+                DIA {CONFIG_MAYA.diaAniversario}
+              </span>
+            </div>
+
+            <div className="text-center sm:text-left">
+              <p className="font-mono text-xs uppercase tracking-widest text-sakura-600 font-bold mb-2">
+                Para uma mulher muito especial
+              </p>
+              <h1 className="font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-ink leading-[1.03]">
+                Feliz Aniversário,{" "}
+                <span className="inline-block bg-sakura-200 px-3 py-0.5 rounded-2xl border-2 border-ink rotate-[-1deg]">
+                  {CONFIG_MAYA.nome}
+                </span>
+                !
+              </h1>
+              <p className="mt-4 text-base sm:text-lg text-graphite leading-relaxed">
+                {CONFIG_MAYA.fraseEntrada}
+              </p>
+            </div>
+
+            {/* Mini preview pills of references */}
+            <div className="mt-6 flex flex-wrap gap-2">
+              {["Você é uma pessoa incrível"].map(
+                (chip) => (
+                  <span
+                    key={chip}
+                    className="text-xs font-mono font-bold bg-sakura-100 text-ink px-3 py-1.5 rounded-xl border-2 border-ink"
+                  >
+                    {chip}
+                  </span>
+                )
+              )}
+            </div>
+
+            <div className="mt-8 flex flex-col sm:flex-row items-center gap-4">
+              <button
+                type="button"
+                onClick={onEnter}
+                className="w-full sm:w-auto flex-1 py-4 px-7 rounded-2xl bg-sakura-400 hover:bg-sakura-500 active:translate-y-0.5 text-ink font-display text-lg font-bold border-[2.5px] border-ink shadow-roster transition-all cursor-pointer flex items-center justify-center gap-2.5"
+              >
+                <span>{CONFIG_MAYA.botaoEntrar}</span>
+              </button>
+              <span className="text-xs font-mono text-graphite text-center sm:text-left">
+                Use fones!
+              </span>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // CONTROLE FLUTUANTE DE MÚSICA CONTÍNUA (ADÉLA — Ain't In L.A)
+    // =========================================================================
+    function FloatingMusicControl({ isPlaying, onToggle, audioError, foundCount, onOpenQuickHelp }) {
+      return (
+        <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2 max-w-[calc(100vw-2rem)]">
+          <div className="flex items-center gap-2 bg-cream/95 backdrop-blur border-[2.5px] border-ink rounded-full px-3 py-2 shadow-rosterSm">
+            <button
+              type="button"
+              onClick={onToggle}
+              aria-label={isPlaying ? "Pausar música de fundo" : "Tocar música de fundo"}
+              className="w-9 h-9 rounded-full bg-sakura-300 hover:bg-sakura-400 border-2 border-ink flex items-center justify-center font-mono text-xs font-bold text-ink shrink-0 cursor-pointer transition-colors"
+            >
+              {isPlaying ? "❚❚" : "▶"}
+            </button>
+            <div className="pr-1 min-w-0">
+              <p className="font-mono text-[11px] font-bold text-ink truncate">
+                {isPlaying ? "TOCANDO AGORA" : "MÚSICA PAUSADA"}
+              </p>
+              <p className="text-xs font-semibold text-graphite truncate">
+                {CONFIG_MAYA.musicTitle}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onOpenQuickHelp}
+              title="Ver progresso de carinhas e atalhos"
+              className="ml-1 px-2.5 py-1 rounded-full bg-sakura-100 hover:bg-sakura-200 border-2 border-ink font-mono text-xs font-bold text-ink shrink-0 cursor-pointer"
+            >
+              {foundCount}/8
+            </button>
+          </div>
+          {audioError && (
+            <div className="bg-white border-2 border-ink rounded-xl px-3 py-1.5 text-[11px] font-mono text-graphite shadow-rosterSm max-w-xs">
+              Arquivo <code>{CONFIG_MAYA.musicUrl}</code> não encontrado na pasta ainda (SFX ativos).
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // SEÇÃO DE ABERTURA: VÍDEO DE BOAS-VINDAS (PAUSA MÚSICA AO DAR PLAY)
+    // =========================================================================
+    function WelcomeVideoSection({ onVideoPlayStateChange }) {
+      const videoRef = useRef(null);
+      const [videoUnavailable, setVideoUnavailable] = useState(false);
+
+      const handlePlay = () => {
+        onVideoPlayStateChange(true);
+      };
+
+      const handlePauseOrEnd = () => {
+        onVideoPlayStateChange(false);
+      };
+
+      const handleError = () => {
+        setVideoUnavailable(true);
+        onVideoPlayStateChange(false);
+      };
+
+      return (
+        <section
+          id="boas-vindas"
+          className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10"
+        >
+          <div className="relative bg-cream border-[3px] border-ink rounded-3xl p-5 sm:p-8 shadow-roster">
+            <div className="washi-tape absolute -top-3 left-6 w-28 h-6 rounded-sm border border-ink/20 rotate-[-2deg]" />
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+              <div>
+                <span className="roster-tag-slant inline-block bg-sakura-200 text-ink font-mono text-xs font-bold uppercase px-3 py-1 border-2 border-ink">
+                  ABERTURA • PLAYER ESPECIAL
+                </span>
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-ink mt-2">
+                  {CONFIG_MAYA.welcomeVideoLabel}
+                </h2>
+              </div>
+              <span className="font-mono text-xs bg-white px-3 py-1.5 rounded-xl border-2 border-ink text-graphite self-start sm:self-auto">
+                Espero que goste!
+              </span>
+            </div>
+
+            {!videoUnavailable ? (
+              <div className="rounded-2xl overflow-hidden border-[2.5px] border-ink bg-ink relative aspect-video">
+                <video
+                  ref={videoRef}
+                  src={CONFIG_MAYA.welcomeVideoUrl}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  onPlay={handlePlay}
+                  onPause={handlePauseOrEnd}
+                  onEnded={handlePauseOrEnd}
+                  onError={handleError}
+                  className="w-full h-full object-cover"
+                >
+                  Seu navegador não suporta reprodução de vídeo HTML5.
+                </video>
+              </div>
+            ) : (
+              <div className="rounded-2xl border-[2.5px] border-dashed border-ink bg-sakura-100/80 p-6 sm:p-8 text-center">
+                <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-white border-2 border-ink flex items-center justify-center font-mono text-lg font-bold shadow-rosterSm">
+                  ▶
+                </div>
+                <p className="font-display text-xl font-bold text-ink">
+                  Player de Boas-Vindas Pronto ({CONFIG_MAYA.welcomeVideoUrl})
+                </p>
+                <p className="mt-2 text-sm sm:text-base text-graphite max-w-xl mx-auto">
+                  {CONFIG_MAYA.welcomeVideoFallbackNote}
+                </p>
+              </div>
+            )}
+          </div>
+        </section>
+      );
+    }
+
+    // =========================================================================
+    // ESTAÇÃO 1: A CARTA CAÍDA NO CHÃO
+    // =========================================================================
+    function FallenLetterStation({ onBurstConfetti, onDiscoverFace }) {
+      const [isOpen, setIsOpen] = useState(false);
+
+      const handleBreakSeal = () => {
+        if (!isOpen) {
+          sfx.playLetterBreak();
+          onBurstConfetti();
+          setIsOpen(true);
+        } else {
+          sfx.playClick();
+          setIsOpen(false);
+        }
+      };
+
+      return (
+        <section id="estacao-carta" className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-12">
+          <div className="flex items-center justify-between gap-3 mb-4">
+            <div className="flex items-center gap-2.5">
+              <span className="font-mono text-xs font-bold bg-ink text-white px-3 py-1 rounded-full">
+                ESTAÇÃO 01
+              </span>
+              <span className="font-mono text-xs font-bold text-sakura-600 uppercase tracking-wider">
+                Achado no Caminho
+              </span>
+            </div>
+            <HiddenFaceButton faceId="face-2" foundSet={[]} onDiscover={onDiscoverFace} />
+          </div>
+
+          <div className="bg-cream border-[3px] border-ink rounded-3xl p-6 sm:p-8 shadow-roster relative">
+            {!isOpen ? (
+              <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div className="space-y-2 text-center md:text-left">
+                  <span className="inline-block bg-sakura-100 border-2 border-ink rounded-full px-3 py-0.5 font-mono text-xs font-bold">
+                    ENVELOPE CAÍDO NO CHÃO
+                  </span>
+                  <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-ink">
+                    Tem um envelope rosa bem aqui na trilha...
+                  </h3>
+                  <p className="text-graphite text-sm sm:text-base max-w-xl">
+                    Ele está lacrado com um selo especial. Clique para romper o lacre e ler o que há dentro!
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleBreakSeal}
+                  className="animate-envelope group relative w-full max-w-xs bg-sakura-200 hover:bg-sakura-300 border-[2.5px] border-ink rounded-2xl p-5 shadow-roster cursor-pointer transition-colors text-left"
+                >
+                  {/* Envelope flap lines */}
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="font-mono text-[11px] font-bold uppercase text-ink/80">
+                      {CONFIG_MAYA.carta.remetente}
+                    </span>
+                    <span className="w-8 h-8 rounded-full bg-sakura-500 text-white border-2 border-ink font-mono text-xs font-bold flex items-center justify-center shadow-rosterSm group-hover:scale-110 transition-transform">
+                      ♥
+                    </span>
+                  </div>
+                  <div className="border-t-2 border-dashed border-ink/40 pt-3">
+                    <p className="font-display font-bold text-base text-ink">
+                      {CONFIG_MAYA.carta.seloTexto}
+                    </p>
+                    <p className="font-mono text-xs text-sakura-600 font-bold mt-1">
+                      CLIQUE PARA ROMPER O SELO →
+                    </p>
+                  </div>
+                </button>
+              </div>
+            ) : (
+              <div className="bg-white border-[2.5px] border-ink rounded-2xl p-6 sm:p-8 shadow-rosterSm relative">
+                <div className="washi-tape absolute -top-3 right-8 w-24 h-6 rounded-sm border border-ink/20 rotate-[2deg]" />
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b-2 border-dashed border-sakura-300">
+                  <div>
+                    <p className="font-mono text-xs uppercase text-sakura-600 font-bold">
+                      {CONFIG_MAYA.carta.remetente}
+                    </p>
+                    <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-ink mt-1">
+                      {CONFIG_MAYA.carta.assunto}
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleBreakSeal}
+                    className="px-3.5 py-1.5 rounded-xl bg-sakura-100 hover:bg-sakura-200 border-2 border-ink font-mono text-xs font-bold text-ink cursor-pointer"
+                  >
+                    Dobrar carta
+                  </button>
+                </div>
+
+                <div className="mt-5 space-y-4 text-ink text-base sm:text-lg leading-relaxed">
+                  {CONFIG_MAYA.carta.paragrafos.map((p, idx) => (
+                    <p key={idx}>{p}</p>
+                  ))}
+                </div>
+
+                <p className="mt-6 font-display italic font-bold text-lg sm:text-xl text-sakura-600">
+                  {CONFIG_MAYA.carta.fechamento}
+                </p>
+              </div>
+            )}
+          </div>
+        </section>
+      );
+    }
+
+    // =========================================================================
+    // ESTAÇÃO 2: A CONCHA DO OCEANO (ARIEL)
+    // =========================================================================
+    function OceanShellStation({ onTriggerBubbles, onDiscoverFace }) {
+      const [revealed, setRevealed] = useState(false);
+      const [pulseCount, setPulseCount] = useState(0);
+
+      const handleClickShell = () => {
+        sfx.playBubbleChime();
+        onTriggerBubbles();
+        setRevealed(true);
+        setPulseCount((c) => c + 1);
+      };
+
+      return (
+        <section id="estacao-concha" className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-12">
+          <div className="flex items-center justify-between gap-3 mb-4">
+            <div className="flex items-center gap-2.5">
+              <span className="font-mono text-xs font-bold bg-ink text-white px-3 py-1 rounded-full">
+                ESTAÇÃO 02
+              </span>
+              <span className="font-mono text-xs font-bold text-sakura-600 uppercase tracking-wider">
+                A Pequena Sereia
+              </span>
+            </div>
+            <HiddenFaceButton faceId="face-3" foundSet={[]} onDiscover={onDiscoverFace} />
+          </div>
+
+          <div className="bg-cream border-[3px] border-ink rounded-3xl p-6 sm:p-8 shadow-roster grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div className="md:col-span-4">
+              <div className="rounded-2xl overflow-hidden border-[2.5px] border-ink bg-sakura-100 aspect-square shadow-rosterSm">
+                <SmartImage
+                  src={CONFIG_MAYA.images.ariel}
+                  alt="Ariel — A Pequena Sereia"
+                  variant="ariel"
+                  className="w-full h-full"
+                />
+              </div>
+            </div>
+
+            <div className="md:col-span-8 space-y-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="roster-tag-slant bg-sakura-300 text-ink font-mono text-xs font-bold uppercase px-3 py-1 border-2 border-ink">
+                  FILME FAVORITO • ARIEL
+                </span>
+                {pulseCount > 0 && (
+                  <span className="font-mono text-xs font-bold bg-white px-2.5 py-1 rounded-full border-2 border-ink">
+                    Bolhas soltas: {pulseCount}x
+                  </span>
+                )}
+              </div>
+
+              <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-ink">
+                {CONFIG_MAYA.concha.titulo}
+              </h3>
+              <p className="text-graphite text-sm sm:text-base">{CONFIG_MAYA.concha.subtitulo}</p>
+
+              <button
+                type="button"
+                onClick={handleClickShell}
+                className="inline-flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-sakura-200 hover:bg-sakura-300 active:translate-y-0.5 border-[2.5px] border-ink font-display font-bold text-ink shadow-rosterSm cursor-pointer transition-all"
+              >
+                <span aria-hidden="true" className="text-xl">
+                  🐚
+                </span>
+                <span>Abrir a Concha!</span>
+              </button>
+
+              {revealed && (
+                <div className="mt-4 p-4 sm:p-5 rounded-2xl bg-white border-2 border-ink shadow-rosterSm">
+                  <p className="font-mono text-xs font-bold uppercase text-sakura-600 mb-1">
+                    Ariel???
+                  </p>
+                  <p className="text-ink text-base leading-relaxed">{CONFIG_MAYA.concha.mensagem}</p>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    // =========================================================================
+    // ESTAÇÃO 3: ROSTER MARIN KITAGAWA & FRAGRANT FLOWER (FIGHTER ROSTER STYLE)
+    // =========================================================================
+    function MarinAndBakeryStation({ onBurstConfetti, onDiscoverFace }) {
+      const [cosplayMode, setCosplayMode] = useState(false);
+      const [selectedRosterId, setSelectedRosterId] = useState("marin");
+
+      const handleToggleCosplay = () => {
+        sfx.playClick();
+        const next = !cosplayMode;
+        setCosplayMode(next);
+        setSelectedRosterId("marin");
+        if (next) {
+          onBurstConfetti();
+        }
+      };
+
+      return (
+        <section id="estacao-animes" className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-12">
+          <div className="flex items-center justify-between gap-3 mb-4">
+            <div className="flex items-center gap-2.5">
+              <span className="font-mono text-xs font-bold bg-ink text-white px-3 py-1 rounded-full">
+                ESTAÇÃO 03
+              </span>
+              <span className="font-mono text-xs font-bold text-sakura-600 uppercase tracking-wider">
+                Estante de Animes
+              </span>
+            </div>
+            <HiddenFaceButton faceId="face-4" foundSet={[]} onDiscover={onDiscoverFace} />
+          </div>
+
+          {/* Fighter Roster Selection Strip */}
+          <div className="bg-cream border-[3px] border-ink rounded-3xl p-5 sm:p-8 shadow-roster">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 pb-4 border-b-2 border-ink/15">
+              <div>
+                <p className="font-mono text-xs font-bold uppercase text-sakura-600">
+                  SELEÇÃO DE FICHA • ANIME SHOWCASE
+                </p>
+                <h3 className="font-display text-2xl sm:text-4xl font-extrabold text-ink mt-1">
+                  Marin Kitagawa & Fragrant Flower
+                </h3>
+              </div>
+              <span className="font-mono text-xs bg-sakura-100 px-3 py-1.5 rounded-xl border-2 border-ink font-bold self-start">
+                INSPEÇÃO ATIVA: {selectedRosterId === "marin" ? CONFIG_MAYA.marin.numero : CONFIG_MAYA.fragrantFlower.numero}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* CARD #01: MARIN KITAGAWA com toggle "Trocar Look / Ativar Modo Cosplay" */}
+              <article
+                onClick={() => {
+                  sfx.playClick();
+                  setSelectedRosterId("marin");
+                }}
+                className={`roster-chamfer border-[3px] border-ink transition-all cursor-pointer flex flex-col justify-between ${
+                  cosplayMode
+                    ? "bg-sakura-200 shadow-rosterLg"
+                    : "bg-white shadow-roster"
+                } ${selectedRosterId === "marin" ? "ring-4 ring-sakura-300/70" : ""}`}
+              >
+                <div>
+                  {/* Fighter Header Bar */}
+                  <div className="flex items-center justify-between px-4 py-2.5 bg-ink text-white font-mono text-xs font-bold">
+                    <span>{CONFIG_MAYA.marin.numero} • {CONFIG_MAYA.marin.nome.toUpperCase()}</span>
+                    <span className="px-2 py-0.5 rounded bg-sakura-400 text-ink">
+                      {cosplayMode ? "MODO COSPLAY" : "VISUAL CASUAL"}
+                    </span>
+                  </div>
+
+                  <div className="p-5">
+                    <div className="rounded-2xl overflow-hidden border-[2.5px] border-ink aspect-[4/3] bg-sakura-100 mb-4">
+                      <SmartImage
+                        src={cosplayMode ? CONFIG_MAYA.images.marinCosplay : CONFIG_MAYA.images.marinCasual}
+                        alt={CONFIG_MAYA.marin.nome}
+                        variant={cosplayMode ? "cosplay" : "marin"}
+                        className="w-full h-full"
+                      />
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 mb-2">
+                      <span className="font-mono text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-sakura-100 border border-ink">
+                        {CONFIG_MAYA.marin.anime}
+                      </span>
+                      <span className="font-mono text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-white border border-ink">
+                        {cosplayMode ? "ESTÚDIO & COSPLAY" : CONFIG_MAYA.marin.funcao}
+                      </span>
+                    </div>
+
+                    <h4 className="font-display text-2xl font-extrabold text-ink">
+                      {CONFIG_MAYA.marin.nome}
+                    </h4>
+                    <p className="mt-2 text-sm sm:text-base text-graphite leading-relaxed">
+                      {cosplayMode ? CONFIG_MAYA.marin.descricaoCosplay : CONFIG_MAYA.marin.descricaoCasual}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="px-5 pb-5 pt-2">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleToggleCosplay();
+                    }}
+                    className={`w-full py-3.5 px-4 rounded-2xl border-[2.5px] border-ink font-mono text-xs sm:text-sm font-bold uppercase shadow-rosterSm cursor-pointer transition-all flex items-center justify-center gap-2 ${
+                      cosplayMode
+                        ? "bg-ink text-sakura-200 hover:bg-graphite"
+                        : "bg-sakura-300 text-ink hover:bg-sakura-400"
+                    }`}
+                  >
+                    <span>✨</span>
+                    <span>
+                      {cosplayMode
+                        ? "Voltar para Visual Casual"
+                        : "Trocar Look"}
+                    </span>
+                  </button>
+                </div>
+              </article>
+
+              {/* CARD #02: THE FRAGRANT FLOWER BLOOMS WITH DIGNITY (CONFEITARIA & BOLOS) */}
+              <article
+                onClick={() => {
+                  sfx.playClick();
+                  setSelectedRosterId("cake");
+                }}
+                className={`roster-chamfer border-[3px] border-ink bg-white shadow-roster transition-all cursor-pointer flex flex-col justify-between ${
+                  selectedRosterId === "cake" ? "ring-4 ring-sakura-300/70" : ""
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between px-4 py-2.5 bg-sakura-400 text-ink border-b-2 border-ink font-mono text-xs font-bold">
+                    <span>{CONFIG_MAYA.fragrantFlower.numero} • CONFEITARIA & BOLOS</span>
+                    <span>DOCE DO DIA 23</span>
+                  </div>
+
+                  <div className="p-5">
+                    <div className="rounded-2xl overflow-hidden border-[2.5px] border-ink aspect-[4/3] bg-sakura-100 mb-4 relative">
+                      <SmartImage
+                        src={CONFIG_MAYA.images.fragrantFlower}
+                        alt={CONFIG_MAYA.fragrantFlower.nome}
+                        variant="cake"
+                        className="w-full h-full"
+                      />
+                      <div className="absolute bottom-3 left-3 right-3 bg-cream/95 border-2 border-ink rounded-xl px-3 py-2 shadow-rosterSm">
+                        <p className="font-mono text-[11px] font-bold text-sakura-600 uppercase">
+                          🍰 VITRINE DE BOLOS & DOCES
+                        </p>
+                        <p className="text-xs font-semibold text-ink">
+                          {CONFIG_MAYA.fragrantFlower.destaqueDoce}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 mb-2">
+                      <span className="font-mono text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-sakura-100 border border-ink">
+                        {CONFIG_MAYA.fragrantFlower.anime}
+                      </span>
+                      <span className="font-mono text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-sakura-200 border border-ink">
+                        {CONFIG_MAYA.fragrantFlower.funcao}
+                      </span>
+                    </div>
+
+                    <h4 className="font-display text-2xl font-extrabold text-ink">
+                      {CONFIG_MAYA.fragrantFlower.nome}
+                    </h4>
+                    <p className="mt-2 text-sm sm:text-base text-graphite leading-relaxed">
+                      {CONFIG_MAYA.fragrantFlower.descricao}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="px-5 pb-5 pt-2">
+                  <div className="p-3.5 rounded-2xl bg-sakura-50 border-2 border-dashed border-ink flex items-center justify-between gap-3">
+                    <div>
+                      <p className="font-mono text-[11px] font-bold uppercase text-sakura-600">
+                        SABOR DO DIA
+                      </p>
+                      <p className="font-display font-bold text-sm text-ink">
+                        Morango Fresco, Creme Leve & Carinho
+                      </p>
+                    </div>
+                    <span className="text-2xl" aria-hidden="true">
+                      🎂
+                    </span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    // =========================================================================
+    // ESTAÇÃO 4: ARENA OVERWATCH (ANRAN, JUNO, MERCY) + MINIGAME DA JUNO (POTG)
+    // =========================================================================
+    function OverwatchArenaAndJunoGame({ onBurstConfetti, onDiscoverFace }) {
+      const [selectedHeroKey, setSelectedHeroKey] = useState("juno");
+      const [potgUnlocked, setPotgUnlocked] = useState(false);
+
+      // Juno Orbital Speed Rings Minigame state
+      const [gameState, setGameState] = useState("idle"); // idle | playing | finished
+      const [timeLeft, setTimeLeft] = useState(12);
+      const [score, setScore] = useState(0);
+      const [rings, setRings] = useState([]);
+      const targetGoal = 15;
+
+      const spawnRing = useCallback((idSeed) => {
+        const x = 14 + Math.random() * 72; // percentage inside arena
+        const y = 18 + Math.random() * 64;
+        const isHyper = Math.random() > 0.65;
+        return {
+          id: `${Date.now()}-${idSeed}-${Math.random()}`,
+          x,
+          y,
+          isHyper,
+        };
+      }, []);
+
+      const startJunoGame = () => {
+        sfx.playClick();
+        setScore(0);
+        setTimeLeft(12);
+        setGameState("playing");
+        setRings([spawnRing(1), spawnRing(2), spawnRing(3)]);
+      };
+
+      useEffect(() => {
+        if (gameState !== "playing") return;
+        const timer = setInterval(() => {
+          setTimeLeft((prev) => {
+            if (prev <= 1) {
+              clearInterval(timer);
+              setGameState("finished");
+              return 0;
+            }
+            return prev - 1;
+          });
+        }, 1000);
+        return () => clearInterval(timer);
+      }, [gameState]);
+
+      useEffect(() => {
+        if (gameState === "finished" && score >= targetGoal && !potgUnlocked) {
+          setPotgUnlocked(true);
+          sfx.playPOTG();
+          onBurstConfetti();
+        }
+      }, [gameState, score, potgUnlocked, onBurstConfetti]);
+
+      const handleInterceptRing = (ring) => {
+        if (gameState !== "playing") return;
+        const pts = ring.isHyper ? 2 : 1;
+        sfx.playHitChime(ring.isHyper ? 1.25 : 1.0);
+        setScore((s) => s + pts);
+        setRings((prev) => [...prev.filter((r) => r.id !== ring.id), spawnRing(pts)]);
+      };
+
+      const heroImageMap = {
+        anran: CONFIG_MAYA.images.anran,
+        juno: CONFIG_MAYA.images.juno,
+        mercy: CONFIG_MAYA.images.mercy,
+      };
+
+      return (
+        <section id="estacao-overwatch" className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-12">
+          <div className="flex items-center justify-between gap-3 mb-4">
+            <div className="flex items-center gap-2.5">
+              <span className="font-mono text-xs font-bold bg-ink text-white px-3 py-1 rounded-full">
+                ESTAÇÃO 04
+              </span>
+              <span className="font-mono text-xs font-bold text-sakura-600 uppercase tracking-wider">
+                Arena Overwatch • Mains & Minigame da Juno
+              </span>
+            </div>
+            <HiddenFaceButton faceId="face-5" foundSet={[]} onDiscover={onDiscoverFace} />
+          </div>
+
+          <div className="bg-cream border-[3px] border-ink rounded-3xl p-5 sm:p-8 shadow-roster space-y-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p className="font-mono text-xs font-bold uppercase text-sakura-600">
+                  ROSTER DE HERÓIS • MAINS DA MAYA
+                </p>
+                <h3 className="font-display text-2xl sm:text-4xl font-extrabold text-ink mt-1">
+                  Anran, Juno & Mercy
+                </h3>
+              </div>
+              {potgUnlocked && (
+                <div className="ink-stamp bg-sakura-300 text-ink px-4 py-2 rounded-xl font-display font-extrabold text-sm sm:text-base shadow-rosterSm">
+                  ★ PLAY OF THE GAME DESBLOQUEADO ★
+                </div>
+              )}
+            </div>
+
+            {/* 3 Hero Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {CONFIG_MAYA.overwatch.map((hero) => {
+                const active = selectedHeroKey === hero.key;
+                return (
+                  <div
+                    key={hero.key}
+                    onClick={() => {
+                      sfx.playClick();
+                      setSelectedHeroKey(hero.key);
+                    }}
+                    className={`rounded-2xl border-[2.5px] border-ink overflow-hidden transition-all cursor-pointer flex flex-col justify-between ${
+                      active ? "bg-sakura-100 shadow-rosterLg -translate-y-1" : "bg-white shadow-rosterSm hover:bg-sakura-50"
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between px-3.5 py-2 bg-ink text-white font-mono text-xs font-bold">
+                        <span>{hero.numero} • {hero.heroi.toUpperCase()}</span>
+                        <span className="text-sakura-300">{hero.funcao}</span>
+                      </div>
+                      <div className="aspect-[4/3] bg-sakura-100 border-b-2 border-ink overflow-hidden">
+                        <SmartImage
+                          src={heroImageMap[hero.key]}
+                          alt={`${hero.heroi} — ${hero.funcao}`}
+                          variant={hero.key}
+                          className="w-full h-full"
+                        />
+                      </div>
+                      <div className="p-4">
+                        <span className="inline-block font-mono text-[11px] font-bold bg-sakura-200 border border-ink rounded-full px-2.5 py-0.5 mb-2">
+                          {hero.tag}
+                        </span>
+                        <h4 className="font-display text-xl font-extrabold text-ink">
+                          {hero.heroi}{" "}
+                          <span className="font-mono text-xs font-bold text-graphite">
+                            ({hero.funcao})
+                          </span>
+                        </h4>
+                        <p className="mt-1.5 text-sm text-graphite leading-relaxed">{hero.frase}</p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* MINIGAME DA JUNO: ANÉIS DE VELOCIDADE / IMPULSO ORBITAL */}
+            <div className="rounded-3xl border-[2.5px] border-ink bg-white p-5 sm:p-6 shadow-rosterSm">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <div>
+                  <span className="font-mono text-xs font-bold uppercase px-2.5 py-1 rounded-full bg-sakura-200 border border-ink">
+                    MINIGAME 01 • IMPULSO ORBITAL DA JUNO
+                  </span>
+                  <h4 className="font-display text-xl sm:text-2xl font-extrabold text-ink mt-2">
+                    Faça {targetGoal} pontos antes do tempo acabar!
+                  </h4>
+                  <p className="text-xs sm:text-sm text-graphite">
+                    Bolas normais valem +1 pt e bolas rosas valem +2 pts. Faça {targetGoal}+ pts para ganhar o selo <strong>Play of the Game</strong>.
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-3 font-mono text-xs font-bold shrink-0">
+                  <div className="px-3 py-2 rounded-xl bg-sakura-100 border-2 border-ink">
+                    PONTOS: <span className="text-sm text-sakura-600">{score}</span>
+                  </div>
+                  <div className="px-3 py-2 rounded-xl bg-sakura-100 border-2 border-ink">
+                    TEMPO: <span className="text-sm text-ink">{timeLeft}s</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Interactive Arena Box */}
+              <div className="relative h-64 sm:h-72 w-full rounded-2xl border-[2.5px] border-ink bg-gradient-to-b from-sakura-50 via-white to-sakura-100 overflow-hidden select-none">
+                {/* Orbital decorative guide lines */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-4 rounded-full border border-dashed border-sakura-400/50 pointer-events-none"
+                />
+
+                {gameState === "idle" && (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-white/75 backdrop-blur-[1px]">
+                    <p className="font-display text-xl font-extrabold text-ink mb-3">
+                      Pronta para o impulso orbital da Juno?
+                    </p>
+                    <button
+                      type="button"
+                      onClick={startJunoGame}
+                      className="px-6 py-3 rounded-2xl bg-sakura-400 hover:bg-sakura-500 border-[2.5px] border-ink font-display font-bold text-ink shadow-rosterSm cursor-pointer"
+                    >
+                      Iniciar Minigame da Juno
+                    </button>
+                  </div>
+                )}
+
+                {gameState === "playing" &&
+                  rings.map((ring) => (
+                    <button
+                      key={ring.id}
+                      type="button"
+                      onClick={() => handleInterceptRing(ring)}
+                      style={{ left: `${ring.x}%`, top: `${ring.y}%` }}
+                      aria-label={ring.isHyper ? "Anel orbital duplo (+2 pontos)" : "Anel orbital (+1 ponto)"}
+                      className={`-translate-x-1/2 -translate-y-1/2 absolute rounded-full border-[2.5px] border-ink flex items-center justify-center font-mono text-xs font-bold cursor-pointer transition-transform active:scale-90 hover:scale-110 ${
+                        ring.isHyper
+                          ? "w-14 h-14 sm:w-16 sm:h-16 bg-sakura-400 text-ink shadow-rosterSm animate-pulse"
+                          : "w-12 h-12 sm:w-14 sm:h-14 bg-white text-sakura-600 shadow-rosterSm"
+                      }`}
+                    >
+                      <span className="pointer-events-none">
+                        {ring.isHyper ? "+2" : "+1"}
+                      </span>
+                    </button>
+                  ))}
+
+                {gameState === "finished" && (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-cream/90 backdrop-blur-[2px]">
+                    <p className="font-mono text-xs font-bold uppercase text-sakura-600">
+                      RESULTADO DA PARTIDA
+                    </p>
+                    <h5 className="font-display text-2xl sm:text-3xl font-extrabold text-ink mt-1">
+                      {score >= targetGoal
+                        ? `PLAY OF THE GAME! Você fez ${score} pontos!`
+                        : `Você fez ${score} de ${targetGoal} pontos!`}
+                    </h5>
+                    <p className="text-sm text-graphite mt-1 max-w-md">
+                      {score >= targetGoal
+                        ? "Impulso perfeito com a Juno! O selo Play of the Game já está brilhando na arena."
+                        : "Quase lá! Clique para tentar de novo e desbloquear o Play of the Game."}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={startJunoGame}
+                      className="mt-4 px-6 py-2.5 rounded-2xl bg-sakura-300 hover:bg-sakura-400 border-[2.5px] border-ink font-mono text-xs font-bold uppercase text-ink shadow-rosterSm cursor-pointer"
+                    >
+                      Jogar Novamente
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    // =========================================================================
+    // ESTAÇÃO 5: MAIS 2 MINIGAMES INTERATIVOS
+    // - Minigame 2: Jogo da Memória / Estúdio da Marin
+    // - Minigame 3: Pegue os Doces (Fragrant Flower)
+    // =========================================================================
+    const MEMORY_TOPICS = [
+      { key: "marin", label: "Marin", emoji: "✨" },
+      { key: "cake", label: "Bolo", emoji: "🍰" },
+      { key: "ariel", label: "Ariel", emoji: "🐚" },
+      { key: "juno", label: "Juno", emoji: "🛸" },
+      { key: "mercy", label: "Mercy", emoji: "🪽" },
+      { key: "anran", label: "Anran", emoji: "🔥" },
+    ];
+
+    function createShuffledDeck() {
+      const doubled = [...MEMORY_TOPICS, ...MEMORY_TOPICS].map((item, idx) => ({
+        uid: `${item.key}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+        key: item.key,
+        label: item.label,
+        emoji: item.emoji,
+      }));
+      for (let i = doubled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [doubled[i], doubled[j]] = [doubled[j], doubled[i]];
+      }
+      return doubled;
+    }
+
+    function ExtraMiniGamesStation({ onBurstConfetti, onDiscoverFace }) {
+      // Minigame 2: Memory Cards
+      const [deck, setDeck] = useState(() => createShuffledDeck());
+      const [flippedIds, setFlippedIds] = useState([]);
+      const [matchedKeys, setMatchedKeys] = useState([]);
+      const [moves, setMoves] = useState(0);
+      const [lockBoard, setLockBoard] = useState(false);
+
+      const handleFlipCard = (card) => {
+        if (lockBoard) return;
+        if (flippedIds.includes(card.uid) || matchedKeys.includes(card.key)) return;
+
+        sfx.playClick();
+        const nextFlipped = [...flippedIds, card.uid];
+        setFlippedIds(nextFlipped);
+
+        if (nextFlipped.length === 2) {
+          setMoves((m) => m + 1);
+          const [firstId, secondId] = nextFlipped;
+          const c1 = deck.find((d) => d.uid === firstId);
+          const c2 = deck.find((d) => d.uid === secondId);
+
+          if (c1 && c2 && c1.key === c2.key) {
+            sfx.playHitChime(1.15);
+            const nextMatched = [...matchedKeys, c1.key];
+            setMatchedKeys(nextMatched);
+            setFlippedIds([]);
+            if (nextMatched.length === MEMORY_TOPICS.length) {
+              onBurstConfetti();
+            }
+          } else {
+            setLockBoard(true);
+            setTimeout(() => {
+              setFlippedIds([]);
+              setLockBoard(false);
+            }, 680);
+          }
+        }
+      };
+
+      const resetMemoryGame = () => {
+        sfx.playClick();
+        setDeck(createShuffledDeck());
+        setFlippedIds([]);
+        setMatchedKeys([]);
+        setMoves(0);
+        setLockBoard(false);
+      };
+
+      // Minigame 3: Pegue os Doces (Fragrant Flower)
+      const [sweetActive, setSweetActive] = useState(false);
+      const [sweetScore, setSweetScore] = useState(0);
+      const [sweetTime, setSweetTime] = useState(12);
+      const [sweets, setSweets] = useState([]);
+
+      const sweetIcons = [
+        { emoji: "🍰", pts: 1, name: "Fatia de Bolo" },
+        { emoji: "🍓", pts: 1, name: "Morango" },
+        { emoji: "🧁", pts: 2, name: "Cupcake Especial" },
+        { emoji: "🍩", pts: 1, name: "Rosquinha Doce" },
+      ];
+
+      const spawnSweet = useCallback((idx) => {
+        const kind = sweetIcons[idx % sweetIcons.length];
+        return {
+          id: `${Date.now()}-${idx}-${Math.random()}`,
+          x: 12 + Math.random() * 76,
+          y: 16 + Math.random() * 68,
+          ...kind,
+        };
+      }, []);
+
+      const startSweetGame = () => {
+        sfx.playClick();
+        setSweetScore(0);
+        setSweetTime(12);
+        setSweetActive(true);
+        setSweets([spawnSweet(0), spawnSweet(1), spawnSweet(2), spawnSweet(3)]);
+      };
+
+      useEffect(() => {
+        if (!sweetActive) return;
+        const t = setInterval(() => {
+          setSweetTime((prev) => {
+            if (prev <= 1) {
+              clearInterval(t);
+              setSweetActive(false);
+              sfx.playLetterBreak();
+              return 0;
+            }
+            return prev - 1;
+          });
+        }, 1000);
+        return () => clearInterval(t);
+      }, [sweetActive]);
+
+      const handleCatchSweet = (item) => {
+        if (!sweetActive) return;
+        sfx.playHitChime(item.pts > 1 ? 1.3 : 1.05);
+        setSweetScore((s) => s + item.pts);
+        setSweets((prev) => [...prev.filter((sw) => sw.id !== item.id), spawnSweet(Math.floor(Math.random() * 10))]);
+      };
+
+      const allMatched = matchedKeys.length === MEMORY_TOPICS.length;
+
+      return (
+        <section id="estacao-minigames" className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-12">
+          <div className="flex items-center justify-between gap-3 mb-4">
+            <div className="flex items-center gap-2.5">
+              <span className="font-mono text-xs font-bold bg-ink text-white px-3 py-1 rounded-full">
+                ESTAÇÃO 05
+              </span>
+              <span className="font-mono text-xs font-bold text-sakura-600 uppercase tracking-wider">
+                Memória & Confeitaria
+              </span>
+            </div>
+            <HiddenFaceButton faceId="face-6" foundSet={[]} onDiscover={onDiscoverFace} />
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* MINIGAME 2: JOGO DA MEMÓRIA / ESTÚDIO DA MARIN */}
+            <div className="bg-cream border-[3px] border-ink rounded-3xl p-5 sm:p-6 shadow-roster flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="font-mono text-xs font-bold uppercase px-2.5 py-1 rounded-full bg-sakura-200 border border-ink">
+                    MINIGAME 02 • ESTÚDIO DA MARIN
+                  </span>
+                  <span className="font-mono text-xs font-bold bg-white px-2.5 py-1 rounded-full border border-ink">
+                    JOGADAS: {moves}
+                  </span>
+                </div>
+
+                <h3 className="font-display text-2xl font-extrabold text-ink">
+                  Jogo da Memória Temático
+                </h3>
+                <p className="text-xs sm:text-sm text-graphite mt-1 mb-4">
+                  Combine os 6 pares de cartas (Marin, Bolo, Ariel, Juno, Mercy e Anran).
+                </p>
+
+                <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
+                  {deck.map((card) => {
+                    const isRevealed =
+                      flippedIds.includes(card.uid) || matchedKeys.includes(card.key);
+                    const isMatched = matchedKeys.includes(card.key);
+
+                    return (
+                      <button
+                        key={card.uid}
+                        type="button"
+                        onClick={() => handleFlipCard(card)}
+                        aria-label={isRevealed ? `${card.label} revelada` : "Carta virada para baixo"}
+                        className={`h-20 sm:h-22 rounded-2xl border-[2.5px] border-ink font-mono text-xs font-bold flex flex-col items-center justify-center cursor-pointer transition-all select-none ${
+                          isMatched
+                            ? "bg-sakura-300 shadow-none scale-[0.98]"
+                            : isRevealed
+                            ? "bg-white shadow-rosterSm"
+                            : "bg-sakura-100 hover:bg-sakura-200 shadow-rosterSm"
+                        }`}
+                      >
+                        {isRevealed ? (
+                          <>
+                            <span className="text-2xl leading-none">{card.emoji}</span>
+                            <span className="mt-1 text-[11px] text-ink">{card.label}</span>
+                          </>
+                        ) : (
+                          <>
+                            <span className="text-base text-sakura-600">✦</span>
+                            <span className="text-[10px] text-ink/70 mt-0.5">MAYA</span>
+                          </>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="mt-5 pt-3 border-t-2 border-dashed border-ink/15 flex items-center justify-between gap-2">
+                <span className="font-mono text-xs font-bold text-ink">
+                  {allMatched
+                    ? `PARABÉNS! Todos os pares achados em ${moves} jogadas!`
+                    : `Pares encontrados: ${matchedKeys.length}/${MEMORY_TOPICS.length}`}
+                </span>
+                <button
+                  type="button"
+                  onClick={resetMemoryGame}
+                  className="px-3.5 py-2 rounded-xl bg-sakura-200 hover:bg-sakura-300 border-2 border-ink font-mono text-xs font-bold text-ink cursor-pointer"
+                >
+                  Embaralhar
+                </button>
+              </div>
+            </div>
+
+            {/* MINIGAME 3: PEGUE OS DOCES (FRAGRANT FLOWER) */}
+            <div className="bg-cream border-[3px] border-ink rounded-3xl p-5 sm:p-6 shadow-roster flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="font-mono text-xs font-bold uppercase px-2.5 py-1 rounded-full bg-sakura-200 border border-ink">
+                    MINIGAME 03 • FRAGRANT FLOWER
+                  </span>
+                  <div className="flex items-center gap-2 font-mono text-xs font-bold">
+                    <span className="bg-white px-2.5 py-1 rounded-full border border-ink">
+                      PTS: {sweetScore}
+                    </span>
+                    <span className="bg-white px-2.5 py-1 rounded-full border border-ink">
+                      {sweetTime}s
+                    </span>
+                  </div>
+                </div>
+
+                <h3 className="font-display text-2xl font-extrabold text-ink">
+                  Pegue os Doces da Confeitaria
+                </h3>
+                <p className="text-xs sm:text-sm text-graphite mt-1 mb-4">
+                  Clique nos bolos, morangos e cupcakes antes que o tempo acabe! Cupcakes valem +2 pts.
+                </p>
+
+                <div className="relative h-64 sm:h-[276px] w-full rounded-2xl border-[2.5px] border-ink bg-gradient-to-br from-white via-sakura-50 to-sakura-100 overflow-hidden select-none">
+                  {!sweetActive && (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-cream/85 backdrop-blur-[1px]">
+                      <p className="font-mono text-xs font-bold uppercase text-sakura-600">
+                        VITRINE ABERTA
+                      </p>
+                      <p className="font-display text-xl font-extrabold text-ink mt-1">
+                        {sweetTime === 0
+                          ? `Fim de jogo! Você coletou ${sweetScore} pontos em doces!`
+                          : "Pronta para encher a caixa de doces?"}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={startSweetGame}
+                        className="mt-4 px-5 py-3 rounded-2xl bg-sakura-400 hover:bg-sakura-500 border-[2.5px] border-ink font-display font-bold text-ink shadow-rosterSm cursor-pointer"
+                      >
+                        {sweetTime === 0 ? "Jogar de Novo" : "Começar a Pegar Doces"}
+                      </button>
+                    </div>
+                  )}
+
+                  {sweetActive &&
+                    sweets.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => handleCatchSweet(item)}
+                        style={{ left: `${item.x}%`, top: `${item.y}%` }}
+                        aria-label={`${item.name} (+${item.pts} pontos)`}
+                        className="-translate-x-1/2 -translate-y-1/2 absolute w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-white hover:bg-sakura-100 border-2 border-ink shadow-rosterSm flex flex-col items-center justify-center cursor-pointer active:scale-90 transition-transform"
+                      >
+                        <span className="text-2xl leading-none pointer-events-none">{item.emoji}</span>
+                        <span className="font-mono text-[10px] font-bold text-sakura-600 pointer-events-none">
+                          +{item.pts}
+                        </span>
+                      </button>
+                    ))}
+                </div>
+              </div>
+
+              <div className="mt-5 pt-3 border-t-2 border-dashed border-ink/15 flex items-center justify-between text-xs font-mono text-graphite">
+                <span>Dica: toque rápido no celular ou clique no mouse</span>
+                <span className="font-bold text-ink">RECORD: {sweetScore} PTS</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    // =========================================================================
+    // ESTAÇÃO 6: COFRE COM SENHA ("23")
+    // =========================================================================
+    function VaultStation({ onBurstConfetti, onDiscoverFace }) {
+      const [code, setCode] = useState("");
+      const [unlocked, setUnlocked] = useState(false);
+      const [errorMsg, setErrorMsg] = useState("");
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        if (code.trim() === CONFIG_MAYA.cofre.senha) {
+          sfx.playVaultUnlock();
+          setUnlocked(true);
+          setErrorMsg("");
+          onBurstConfetti();
+        } else {
+          sfx.playClick();
+          setErrorMsg(`Código incorreto. Dica: ${CONFIG_MAYA.cofre.dica}`);
+        }
+      };
+
+      return (
+        <section id="estacao-cofre" className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-12">
+          <div className="flex items-center justify-between gap-3 mb-4">
+            <div className="flex items-center gap-2.5">
+              <span className="font-mono text-xs font-bold bg-ink text-white px-3 py-1 rounded-full">
+                ESTAÇÃO 06
+              </span>
+              <span className="font-mono text-xs font-bold text-sakura-600 uppercase tracking-wider">
+                Cofre Secreto
+              </span>
+            </div>
+            <HiddenFaceButton faceId="face-7" foundSet={[]} onDiscover={onDiscoverFace} />
+          </div>
+
+          <div className="bg-cream border-[3px] border-ink rounded-3xl p-6 sm:p-8 shadow-roster">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="space-y-2 max-w-xl">
+                <span className="inline-block font-mono text-xs font-bold uppercase px-3 py-1 rounded-full bg-sakura-200 border border-ink">
+                  {unlocked ? "🔓 COFRE ABERTO" : "🔒 COFRE TRANCADO"}
+                </span>
+                <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-ink">
+                  Cofre com Senha de 2 Dígitos
+                </h3>
+                <p className="text-sm sm:text-base text-graphite">
+                  {CONFIG_MAYA.cofre.dica} Digite os dois números para destravar a mensagem secreta do cofre.
+                </p>
+              </div>
+
+              {!unlocked ? (
+                <form onSubmit={handleSubmit} className="flex items-center gap-3">
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={2}
+                    value={code}
+                    onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 2))}
+                    placeholder="--"
+                    aria-label="Senha de 2 dígitos do cofre"
+                    className="w-24 h-14 text-center font-mono text-2xl font-bold rounded-2xl border-[2.5px] border-ink bg-white text-ink focus:outline-none focus:ring-4 focus:ring-sakura-300 shadow-rosterSm"
+                  />
+                  <button
+                    type="submit"
+                    className="h-14 px-6 rounded-2xl bg-sakura-400 hover:bg-sakura-500 border-[2.5px] border-ink font-display font-bold text-ink shadow-rosterSm cursor-pointer"
+                  >
+                    Abrir
+                  </button>
+                </form>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setUnlocked(false);
+                    setCode("");
+                  }}
+                  className="px-4 py-2.5 rounded-xl bg-white hover:bg-sakura-100 border-2 border-ink font-mono text-xs font-bold text-ink cursor-pointer self-start"
+                >
+                  Trancar novamente
+                </button>
+              )}
+            </div>
+
+            {errorMsg && (
+              <p className="mt-4 font-mono text-xs font-bold text-sakura-600 bg-sakura-100 border-2 border-ink rounded-xl px-4 py-2.5">
+                {errorMsg}
+              </p>
+            )}
+
+            {unlocked && (
+              <div className="mt-6 p-5 sm:p-6 rounded-2xl bg-white border-[2.5px] border-ink shadow-rosterSm">
+                <p className="font-mono text-xs font-bold uppercase text-sakura-600 mb-1">
+                  CONTEÚDO DO COFRE (#23)
+                </p>
+                <p className="font-display text-lg sm:text-xl font-italic text-ink leading-relaxed">
+                  {CONFIG_MAYA.cofre.mensagemSecreta}
+                </p>
+              </div>
+            )}
+          </div>
+        </section>
+      );
+    }
+
+    // =========================================================================
+    // ESTAÇÃO 7: MURAL DE FOTOS INTERATIVO (GIRO 3D COM NOTAS NO VERSO)
+    // =========================================================================
+    function PhotoMuralStation({ onDiscoverFace }) {
+      const [flippedMap, setFlippedMap] = useState({});
+
+      const toggleCard = (id) => {
+        sfx.playClick();
+        setFlippedMap((prev) => ({ ...prev, [id]: !prev[id] }));
+      };
+
+      return (
+        <section id="estacao-mural" className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-12">
+          <div className="flex items-center justify-between gap-3 mb-4">
+            <div className="flex items-center gap-2.5">
+              <span className="font-mono text-xs font-bold bg-ink text-white px-3 py-1 rounded-full">
+                ESTAÇÃO 07
+              </span>
+              <span className="font-mono text-xs font-bold text-sakura-600 uppercase tracking-wider">
+                Mural 3D • Clique para Virar e Ler o Verso
+              </span>
+            </div>
+          </div>
+
+          <div className="bg-cream border-[3px] border-ink rounded-3xl p-5 sm:p-8 shadow-roster">
+            <div className="mb-6">
+              <h3 className="font-display text-2xl sm:text-4xl font-extrabold text-ink">
+                Mural de Memórias & Recados
+              </h3>
+              <p className="text-sm sm:text-base text-graphite mt-1">
+                Clique em qualquer foto para girar em 3D e revelar a nota escondida atrás.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {CONFIG_MAYA.images.mural.map((item, index) => {
+                const isFlipped = !!flippedMap[item.id];
+                const variants = ["marin", "cake", "ariel", "juno"];
+
+                return (
+                  <div
+                    key={item.id}
+                    onClick={() => toggleCard(item.id)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        toggleCard(item.id);
+                      }
+                    }}
+                    aria-label={`${item.titulo} — clique para virar em 3D`}
+                    className="perspective-1200 h-80 cursor-pointer select-none group"
+                  >
+                    <div
+                      className={`relative w-full h-full transition-transform duration-500 preserve-3d ${
+                        isFlipped ? "rotate-y-180" : ""
+                      }`}
+                    >
+                      {/* FRONT */}
+                      <div className="backface-hidden absolute inset-0 rounded-2xl border-[2.5px] border-ink bg-white p-3 shadow-rosterSm flex flex-col justify-between">
+                        <div className="flex items-center justify-between font-mono text-[10px] font-bold text-graphite mb-2">
+                          <span>{item.tag}</span>
+                          <span className="text-sakura-600">GIRAR ↻</span>
+                        </div>
+                        <div className="flex-1 rounded-xl overflow-hidden border-2 border-ink bg-sakura-100">
+                          <SmartImage
+                            src={item.img}
+                            alt={item.titulo}
+                            variant={variants[index % variants.length]}
+                            className="w-full h-full"
+                          />
+                        </div>
+                        <div className="pt-2.5">
+                          <h4 className="font-display font-bold text-base text-ink leading-tight">
+                            {item.titulo}
+                          </h4>
+                          <p className="text-xs text-graphite mt-0.5">{item.legenda}</p>
+                        </div>
+                      </div>
+
+                      {/* BACK (NOTE) */}
+                      <div className="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl border-[2.5px] border-ink bg-sakura-100 p-4 shadow-rosterSm flex flex-col justify-between scrapbook-dots">
+                        <div>
+                          <div className="flex items-center justify-between font-mono text-[11px] font-bold text-sakura-600 border-b-2 border-dashed border-ink/25 pb-2">
+                            <span>NOTA SECRETA</span>
+                            <span>VOLTAR ↺</span>
+                          </div>
+                          <h4 className="font-display font-extrabold text-lg text-ink mt-3">
+                            {item.titulo}
+                          </h4>
+                          <p className="mt-2.5 text-sm text-ink leading-relaxed bg-white/90 p-3 rounded-xl border border-ink">
+                            {item.verso}
+                          </p>
+                        </div>
+                        <p className="font-mono text-[11px] font-bold text-ink text-right">
+                          MAYA • DIA {CONFIG_MAYA.diaAniversario}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    // =========================================================================
+    // RASPADINHA INTERATIVA (HTML5 CANVAS — FASE 3 DO MODO DETETIVE)
+    // =========================================================================
+    function ScratchCardVoucher({ onBurstConfetti }) {
+      const canvasRef = useRef(null);
+      const isDrawingRef = useRef(false);
+      const [scratchedPercent, setScratchedPercent] = useState(0);
+      const [revealedAll, setRevealedAll] = useState(false);
+
+      const paintCover = useCallback(() => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const w = canvas.width;
+        const h = canvas.height;
+
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, "#FF85B3");
+        grad.addColorStop(0.5, "#FFD4E3");
+        grad.addColorStop(1, "#F45B96");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Diagonal stripes & ink pattern
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+        ctx.lineWidth = 3;
+        for (let x = -h; x < w + h; x += 22) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x + h, h);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = "#1C151A";
+        ctx.font = "bold 16px 'Space Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText("RASPE AQUI PARA REVELAR", w / 2, h / 2 - 8);
+        ctx.font = "12px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText("Use o dedo no celular ou o mouse no PC", w / 2, h / 2 + 16);
+      }, []);
+
+      useEffect(() => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = Math.max(280, Math.floor(rect.width));
+        canvas.height = Math.max(190, Math.floor(rect.height));
+        paintCover();
+      }, [paintCover]);
+
+      const calcScratchProgress = () => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let transparentPixels = 0;
+        const totalPixels = imgData.length / 4;
+        for (let i = 3; i < imgData.length; i += 16) {
+          if (imgData[i] === 0) transparentPixels += 4;
+        }
+        const pct = Math.min(100, Math.round((transparentPixels / totalPixels) * 100));
+        setScratchedPercent(pct);
+        if (pct >= 52 && !revealedAll) {
+          setRevealedAll(true);
+          sfx.playPOTG();
+          onBurstConfetti();
+        }
+      };
+
+      const scratchAt = (clientX, clientY) => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        const ctx = canvas.getContext("2d");
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(x, y, 24, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalCompositeOperation = "source-over";
+        calcScratchProgress();
+      };
+
+      const handlePointerDown = (e) => {
+        isDrawingRef.current = true;
+        const pt = e.touches ? e.touches[0] : e;
+        scratchAt(pt.clientX, pt.clientY);
+      };
+
+      const handlePointerMove = (e) => {
+        if (!isDrawingRef.current) return;
+        if (e.cancelable) e.preventDefault();
+        const pt = e.touches ? e.touches[0] : e;
+        scratchAt(pt.clientX, pt.clientY);
+      };
+
+      const handlePointerUp = () => {
+        isDrawingRef.current = false;
+      };
+
+      const handleRevealInstant = () => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        setScratchedPercent(100);
+        if (!revealedAll) {
+          setRevealedAll(true);
+          sfx.playPOTG();
+          onBurstConfetti();
+        }
+      };
+
+      return (
+        <div className="mt-6 rounded-3xl border-[3px] border-ink bg-white p-5 sm:p-7 shadow-roster">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span className="roster-tag-slant bg-sakura-300 text-ink font-mono text-xs font-bold uppercase px-3 py-1 border-2 border-ink">
+              FASE 03 • RASPADINHA DO VALE-PRESENTE
+            </span>
+            <span className="font-mono text-xs font-bold bg-sakura-100 px-3 py-1 rounded-full border border-ink">
+              RASPADO: {scratchedPercent}%
+            </span>
+          </div>
+
+          <div className="relative w-full h-56 sm:h-64 rounded-2xl border-[2.5px] border-ink overflow-hidden bg-gradient-to-br from-sakura-100 via-cream to-sakura-200 flex items-center justify-center p-5 text-center">
+            {/* Underlying Official Gift Voucher */}
+            <div className="max-w-md mx-auto space-y-2 z-0">
+              <p className="font-mono text-xs font-bold uppercase tracking-widest text-sakura-600">
+                {CONFIG_MAYA.detetive.raspadinha.seloTopo}
+              </p>
+              <h4 className="font-display text-2xl sm:text-3xl font-extrabold text-ink">
+                {CONFIG_MAYA.detetive.raspadinha.premioPrincipal}
+              </h4>
+              <p className="text-xs sm:text-sm text-graphite leading-relaxed">
+                {CONFIG_MAYA.detetive.raspadinha.descricaoPremio}
+              </p>
+              <div className="inline-block mt-1 px-3 py-1 rounded-xl bg-white border-2 border-ink font-mono text-xs font-bold text-ink">
+                CÓDIGO: {CONFIG_MAYA.detetive.raspadinha.codigoResgate}
+              </div>
+            </div>
+
+            {/* Scratchable HTML5 Canvas Layer */}
+            {!revealedAll && (
+              <canvas
+                ref={canvasRef}
+                onMouseDown={handlePointerDown}
+                onMouseMove={handlePointerMove}
+                onMouseUp={handlePointerUp}
+                onMouseLeave={handlePointerUp}
+                onTouchStart={handlePointerDown}
+                onTouchMove={handlePointerMove}
+                onTouchEnd={handlePointerUp}
+                className="absolute inset-0 w-full h-full z-10 cursor-grab active:cursor-grabbing touch-none"
+              />
+            )}
+          </div>
+
+          <div className="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p className="text-xs sm:text-sm text-graphite">
+              {CONFIG_MAYA.detetive.raspadinha.instrucaoRaspar}
+            </p>
+            <button
+              type="button"
+              onClick={handleRevealInstant}
+              className="px-4 py-2 rounded-xl bg-sakura-100 hover:bg-sakura-200 border-2 border-ink font-mono text-xs font-bold text-ink cursor-pointer shrink-0"
+            >
+              Revelar tudo para print
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // SEÇÃO 8: EASTER EGG "MODO DETETIVE" (SITE -> DISCORD -> RASPADINHA)
+    // =========================================================================
+    function DetectiveEasterEggSection({ onBurstConfetti }) {
+      const [inputs, setInputs] = useState({ e1: "", e2: "", e3: "", e4: "" });
+      const [solvedMap, setSolvedMap] = useState({ e1: false, e2: false, e3: false, e4: false });
+      const [feedbacks, setFeedbacks] = useState({});
+      const [discordKeywordInput, setDiscordKeywordInput] = useState("");
+      const [keywordUnlocked, setKeywordUnlocked] = useState(false);
+      const [keywordError, setKeywordError] = useState("");
+
+      const allFourSolved = Object.values(solvedMap).every(Boolean);
+
+      const handleCheckRiddle = (enigma, e) => {
+        e.preventDefault();
+        const userNorm = normalizeAnswer(inputs[enigma.id]);
+        const accepted = enigma.respostasAceitas.some(
+          (ans) => normalizeAnswer(ans) === userNorm
+        );
+
+        if (accepted && userNorm.length > 0) {
+          sfx.playHitChime(1.2);
+          const nextMap = { ...solvedMap, [enigma.id]: true };
+          setSolvedMap(nextMap);
+          setFeedbacks((prev) => ({
+            ...prev,
+            [enigma.id]: { ok: true, msg: "Acertou! Pista validada." },
+          }));
+          if (Object.values(nextMap).every(Boolean)) {
+            sfx.playVaultUnlock();
+            onBurstConfetti();
+          }
+        } else {
+          sfx.playClick();
+          setFeedbacks((prev) => ({
+            ...prev,
+            [enigma.id]: { ok: false, msg: `Ainda não! Dica: ${enigma.dica}` },
+          }));
+        }
+      };
+
+      const handleCheckDiscordKeyword = (e) => {
+        e.preventDefault();
+        const normInput = normalizeAnswer(discordKeywordInput);
+        const normTarget = normalizeAnswer(CONFIG_MAYA.detetive.discordKeyword);
+        if (normInput && normInput === normTarget) {
+          sfx.playPOTG();
+          setKeywordUnlocked(true);
+          setKeywordError("");
+          onBurstConfetti();
+        } else {
+          sfx.playClick();
+          setKeywordError(
+            `Palavra-chave não confere. ${CONFIG_MAYA.detetive.discordKeywordHint}`
+          );
+        }
+      };
+
+      return (
+        <section id="modo-detetive" className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-12">
+          <div className="flex items-center justify-between gap-3 mb-4">
+            <div className="flex items-center gap-2.5">
+              <span className="font-mono text-xs font-bold bg-ink text-white px-3 py-1 rounded-full">
+                MODO DETETIVE
+              </span>
+              <span className="font-mono text-xs font-bold text-sakura-600 uppercase tracking-wider">
+                "Tá falando do joguinho do pato detetive?"
+              </span>
+            </div>
+          </div>
+
+          <div className="bg-cream border-[3px] border-ink rounded-3xl p-6 sm:p-8 shadow-roster">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b-2 border-dashed border-ink/20">
+              <div>
+                <span className="roster-tag-slant inline-block bg-sakura-200 text-ink font-mono text-xs font-bold uppercase px-3 py-1 border-2 border-ink">
+                  FASE 01 • BOA SORTE, MAYA!!
+                </span>
+                <h3 className="font-display text-2xl sm:text-4xl font-extrabold text-ink mt-2">
+                  Investigação da Maya
+                </h3>
+                <p className="text-sm sm:text-base text-graphite mt-1">
+                  Responda os 4 enigmas (não precisa se preocupar com maiúsculas ou acentos) para prosseguir!
+                </p>
+              </div>
+              <span className="font-mono text-xs font-bold bg-white px-3 py-2 rounded-xl border-2 border-ink self-start">
+                RESOLVIDOS: {Object.values(solvedMap).filter(Boolean).length}/4
+              </span>
+            </div>
+
+            {/* 4 Riddles Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+              {CONFIG_MAYA.detetive.enigmas.map((enigma) => {
+                const isSolved = solvedMap[enigma.id];
+                const fb = feedbacks[enigma.id];
+
+                return (
+                  <div
+                    key={enigma.id}
+                    className={`rounded-2xl border-[2.5px] border-ink p-4 sm:p-5 transition-colors ${
+                      isSolved ? "bg-sakura-100" : "bg-white"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="font-mono text-xs font-bold text-sakura-600">
+                        {enigma.numero}
+                      </span>
+                      {isSolved && (
+                        <span className="font-mono text-[11px] font-bold bg-ink text-white px-2.5 py-0.5 rounded-full">
+                          ✓ RESOLVIDO
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-sm sm:text-base font-medium text-ink leading-snug">
+                      {enigma.pista}
+                    </p>
+
+                    <form
+                      onSubmit={(e) => handleCheckRiddle(enigma, e)}
+                      className="mt-3 flex items-center gap-2"
+                    >
+                      <input
+                        type="text"
+                        value={inputs[enigma.id]}
+                        disabled={isSolved}
+                        onChange={(e) =>
+                          setInputs((prev) => ({ ...prev, [enigma.id]: e.target.value }))
+                        }
+                        placeholder="Digite sua resposta..."
+                        aria-label={`Resposta do ${enigma.numero}`}
+                        className="flex-1 min-w-0 px-3.5 py-2 rounded-xl border-2 border-ink bg-sakura-50/70 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sakura-400 disabled:opacity-75"
+                      />
+                      <button
+                        type="submit"
+                        disabled={isSolved}
+                        className="px-4 py-2 rounded-xl bg-sakura-300 hover:bg-sakura-400 disabled:bg-sakura-200 border-2 border-ink font-mono text-xs font-bold text-ink cursor-pointer shrink-0"
+                      >
+                        {isSolved ? "OK" : "Checar"}
+                      </button>
+                    </form>
+
+                    {fb && (
+                      <p
+                        className={`mt-2 font-mono text-xs font-bold ${
+                          fb.ok ? "text-ink" : "text-sakura-600"
+                        }`}
+                      >
+                        {fb.msg}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* FASE 02: DISCORD UNLOCKED AFTER ALL 4 RIDDLES */}
+            {allFourSolved && (
+              <div className="mt-7 rounded-3xl border-[2.5px] border-ink bg-sakura-200/70 p-5 sm:p-6 shadow-rosterSm">
+                <span className="roster-tag-slant inline-block bg-ink text-white font-mono text-xs font-bold uppercase px-3 py-1">
+                  FASE 02 • PISTA NO DISCORD
+                </span>
+                <h4 className="font-display text-2xl font-extrabold text-ink mt-2">
+                  Convite do Discord Liberado!
+                </h4>
+                <p className="text-sm sm:text-base text-ink/90 mt-1">
+                  {CONFIG_MAYA.detetive.discordInstrucoes}
+                </p>
+
+                <div className="mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+                  <a
+                    href={CONFIG_MAYA.detetive.discordInviteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => sfx.playClick()}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-sakura-50 border-[2.5px] border-ink font-mono text-xs sm:text-sm font-bold text-ink shadow-rosterSm"
+                  >
+                    <span>💬</span>
+                    <span>Abrir Convite Secreto do Discord</span>
+                    <span>↗</span>
+                  </a>
+                  <span className="font-mono text-xs text-graphite">
+                    Dica: {CONFIG_MAYA.detetive.discordKeywordHint}
+                  </span>
+                </div>
+
+                {/* Keyword Input to unlock Phase 3 Scratch Card */}
+                <form
+                  onSubmit={handleCheckDiscordKeyword}
+                  className="mt-5 pt-4 border-t-2 border-dashed border-ink/30 flex flex-col sm:flex-row items-stretch sm:items-center gap-3"
+                >
+                  <input
+                    type="text"
+                    value={discordKeywordInput}
+                    onChange={(e) => setDiscordKeywordInput(e.target.value)}
+                    placeholder="Digite a Palavra-Chave encontrada no Discord..."
+                    aria-label="Palavra-chave do Discord"
+                    className="flex-1 px-4 py-3 rounded-2xl border-[2.5px] border-ink bg-white font-mono text-sm text-ink focus:outline-none focus:ring-4 focus:ring-sakura-300"
+                  />
+                  <button
+                    type="submit"
+                    className="px-6 py-3 rounded-2xl bg-sakura-400 hover:bg-sakura-500 border-[2.5px] border-ink font-display font-bold text-ink shadow-rosterSm cursor-pointer"
+                  >
+                    Liberar Raspadinha
+                  </button>
+                </form>
+
+                {keywordError && (
+                  <p className="mt-2.5 font-mono text-xs font-bold text-ink bg-white border-2 border-ink rounded-xl px-3.5 py-2">
+                    {keywordError}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {/* FASE 03: SCRATCH CARD */}
+            {keywordUnlocked && <ScratchCardVoucher onBurstConfetti={onBurstConfetti} />}
+          </div>
+        </section>
+      );
+    }
+
+    // =========================================================================
+    // APLICAÇÃO PRINCIPAL (APP)
+    // =========================================================================
+    function App() {
+      const [entered, setEntered] = useState(false);
+      const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+      const [wasMusicPlayingBeforeVideo, setWasMusicPlayingBeforeVideo] = useState(false);
+      const [audioError, setAudioError] = useState(false);
+
+      const [confettiKey, setConfettiKey] = useState(0);
+      const [bubbleBurstId, setBubbleBurstId] = useState(0);
+
+      // 8 Hidden Cute Faces state
+      const [foundFaces, setFoundFaces] = useState([]);
+      const [toastMessage, setToastMessage] = useState("");
+      const [showHelpModal, setShowHelpModal] = useState(false);
+
+      // Click counter on top "23"
+      const [clicksOn23, setClicksOn23] = useState(0);
+      const keyBufferRef = useRef("");
+      const audioRef = useRef(null);
+
+      const triggerConfetti = useCallback(() => {
+        setConfettiKey((k) => k + 1);
+      }, []);
+
+      const showToast = useCallback((msg) => {
+        setToastMessage(msg);
+      }, []);
+
+      useEffect(() => {
+        if (!toastMessage) return;
+        const t = setTimeout(() => setToastMessage(""), 4200);
+        return () => clearTimeout(t);
+      }, [toastMessage]);
+
+      // Initialize continuous background music element
+      useEffect(() => {
+        const audio = new Audio(CONFIG_MAYA.musicUrl);
+        audio.loop = true;
+        audio.volume = 0.42;
+        audio.addEventListener("error", () => {
+          setAudioError(true);
+          setIsMusicPlaying(false);
+        });
+        audioRef.current = audio;
+
+        return () => {
+          audio.pause();
+          audio.src = "";
+        };
+      }, []);
+
+      const playBackgroundMusic = async () => {
+        const audio = audioRef.current;
+        if (!audio) return;
+        try {
+          await audio.play();
+          setIsMusicPlaying(true);
+          setAudioError(false);
+        } catch (err) {
+          setIsMusicPlaying(false);
+        }
+      };
+
+      const pauseBackgroundMusic = () => {
+        const audio = audioRef.current;
+        if (!audio) return;
+        audio.pause();
+        setIsMusicPlaying(false);
+      };
+
+      const handleEnterSite = () => {
+        sfx.playLetterBreak();
+        setEntered(true);
+        triggerConfetti();
+        playBackgroundMusic();
+      };
+
+      const handleToggleMusic = () => {
+        sfx.playClick();
+        if (isMusicPlaying) {
+          pauseBackgroundMusic();
+        } else {
+          playBackgroundMusic();
+        }
+      };
+
+      // Video welcome integration: pause music when video starts playing
+      const handleVideoPlayStateChange = (isVideoPlayingNow) => {
+        if (isVideoPlayingNow) {
+          setWasMusicPlayingBeforeVideo(isMusicPlaying);
+          if (isMusicPlaying) {
+            pauseBackgroundMusic();
+          }
+        } else if (wasMusicPlayingBeforeVideo && !isMusicPlaying) {
+          playBackgroundMusic();
+          setWasMusicPlayingBeforeVideo(false);
+        }
+      };
+
+      // Hidden face discovery callback
+      const handleDiscoverFace = useCallback(
+        (spec) => {
+          sfx.playHitChime(1.18);
+          triggerConfetti();
+          setFoundFaces((prev) => {
+            const already = prev.includes(spec.id);
+            const next = already ? prev : [...prev, spec.id];
+            showToast(`${spec.note} (${next.length}/8)`);
+            return next;
+          });
+        },
+        [triggerConfetti, showToast]
+      );
+
+      // Top "23" 5-click easter egg
+      const handleTop23Click = () => {
+        sfx.playClick();
+        const nextCount = clicksOn23 + 1;
+        if (nextCount >= 5) {
+          setClicksOn23(0);
+          sfx.playPOTG();
+          triggerConfetti();
+          showToast(CONFIG_MAYA.atalhosSecretos.cincoVezes23);
+        } else {
+          setClicksOn23(nextCount);
+        }
+      };
+
+      // Keyboard shortcut easter eggs ("maya" or "marin")
+      useEffect(() => {
+        const handleKeyDown = (e) => {
+          const tag = (e.target && e.target.tagName) || "";
+          if (tag === "INPUT" || tag === "TEXTAREA") return;
+          if (!e.key || e.key.length !== 1) return;
+
+          const nextBuf = (keyBufferRef.current + e.key.toLowerCase()).slice(-8);
+          keyBufferRef.current = nextBuf;
+
+          if (nextBuf.endsWith("maya")) {
+            sfx.playPOTG();
+            triggerConfetti();
+            showToast(CONFIG_MAYA.atalhosSecretos.maya);
+            keyBufferRef.current = "";
+          } else if (nextBuf.endsWith("marin")) {
+            sfx.playPOTG();
+            triggerConfetti();
+            showToast(CONFIG_MAYA.atalhosSecretos.marin);
+            keyBufferRef.current = "";
+          }
+        };
+
+        window.addEventListener("keydown", handleKeyDown);
+        return () => window.removeEventListener("keydown", handleKeyDown);
+      }, [triggerConfetti, showToast]);
+
+      return (
+        <div className="min-h-screen relative pb-28">
+          {/* Animated Sakura, Stars & Bubbles Canvas */}
+          <AmbientBackgroundCanvas />
+
+          {/* Burst Confetti Canvas */}
+          <ConfettiBurstCanvas triggerKey={confettiKey} />
+
+          {/* Full-screen Bubbles Overlay when Ariel Shell is clicked */}
+          <OceanBubblesOverlay burstId={bubbleBurstId} />
+
+          {/* Entry Screen */}
+          {!entered && <EntryScreen onEnter={handleEnterSite} />}
+
+          {/* Floating Toast Notification (never uses alert()) */}
+          {toastMessage && (
+            <div
+              role="status"
+              className="fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md bg-ink text-white border-2 border-sakura-300 rounded-2xl px-4 py-3 shadow-roster font-mono text-xs sm:text-sm font-bold text-center"
+            >
+              {toastMessage}
+            </div>
+          )}
+
+          {/* Top Editorial Roster Header */}
+          <header className="sticky top-0 z-30 bg-cream/92 backdrop-blur-md border-b-[2.5px] border-ink">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <button
+                  type="button"
+                  onClick={handleTop23Click}
+                  title="Número 23 — clique 5 vezes para um segredo!"
+                  className="px-3 py-1 rounded-xl bg-sakura-300 hover:bg-sakura-400 border-2 border-ink font-mono text-sm font-bold text-ink shadow-rosterSm cursor-pointer shrink-0"
+                >
+                  #{CONFIG_MAYA.diaAniversario}
+                </button>
+                <span className="font-display font-extrabold text-lg sm:text-xl text-ink truncate">
+                  {CONFIG_MAYA.nome}
+                </span>
+              </div>
+
+              <nav
+                aria-label="Navegação rápida das estações"
+                className="hidden md:flex items-center gap-1.5 font-mono text-xs font-bold"
+              >
+                <a
+                  href="#estacao-carta"
+                  className="px-2.5 py-1 rounded-lg hover:bg-sakura-100 text-ink"
+                >
+                  Carta
+                </a>
+                <a
+                  href="#estacao-concha"
+                  className="px-2.5 py-1 rounded-lg hover:bg-sakura-100 text-ink"
+                >
+                  Concha
+                </a>
+                <a
+                  href="#estacao-animes"
+                  className="px-2.5 py-1 rounded-lg hover:bg-sakura-100 text-ink"
+                >
+                  Animes
+                </a>
+                <a
+                  href="#estacao-overwatch"
+                  className="px-2.5 py-1 rounded-lg hover:bg-sakura-100 text-ink"
+                >
+                  Overwatch
+                </a>
+                <a
+                  href="#estacao-minigames"
+                  className="px-2.5 py-1 rounded-lg hover:bg-sakura-100 text-ink"
+                >
+                  Minigames
+                </a>
+                <a
+                  href="#estacao-cofre"
+                  className="px-2.5 py-1 rounded-lg hover:bg-sakura-100 text-ink"
+                >
+                  Cofre
+                </a>
+                <a
+                  href="#modo-detetive"
+                  className="px-2.5 py-1 rounded-lg bg-sakura-200 border border-ink text-ink"
+                >
+                  Detetive
+                </a>
+              </nav>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    sfx.playClick();
+                    setShowHelpModal((v) => !v);
+                  }}
+                  className="px-3 py-1.5 rounded-xl bg-white hover:bg-sakura-100 border-2 border-ink font-mono text-xs font-bold text-ink shadow-rosterSm cursor-pointer"
+                >
+                  Carinhas {foundFaces.length}/8
+                </button>
+              </div>
+            </div>
+          </header>
+
+          {/* Optional Quick Modal/Drawer for Hidden Faces & Shortcuts */}
+          {showHelpModal && (
+            <div className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-xs flex items-center justify-center p-4">
+              <div className="w-full max-w-md bg-cream border-[3px] border-ink rounded-3xl p-6 shadow-rosterLg">
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <h3 className="font-display text-xl font-extrabold text-ink">
+                    Caça às 8 Carinhas ({foundFaces.length}/8)
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => setShowHelpModal(false)}
+                    className="w-8 h-8 rounded-lg bg-sakura-200 border-2 border-ink font-mono text-xs font-bold cursor-pointer"
+                  >
+                    ✕
+                  </button>
+                </div>
+                <p className="text-sm text-graphite mb-4">
+                  Há 8 carinhas fofas espalhadas pelas estações do site. Clique em cada uma para ver o recadinho e soltar confetes!
+                </p>
+                <div className="grid grid-cols-2 gap-2 mb-4">
+                  {HIDDEN_FACES_LIST.map((f) => {
+                    const ok = foundFaces.includes(f.id);
+                    return (
+                      <div
+                        key={f.id}
+                        className={`px-3 py-2 rounded-xl border-2 border-ink font-mono text-xs font-bold flex items-center justify-between ${
+                          ok ? "bg-sakura-200 text-ink" : "bg-white text-graphite"
+                        }`}
+                      >
+                        <span>{f.label}</span>
+                        <span>{ok ? "✓" : "?"}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+                <div className="p-3 rounded-2xl bg-sakura-100 border-2 border-ink font-mono text-xs text-ink space-y-1">
+                  <p className="font-bold">ATALHOS SECRETOS:</p>
+                  <p>• Digite <strong>maya</strong> ou <strong>marin</strong> no teclado</p>
+                  <p>• Clique 5x no <strong>#23</strong> no topo da página</p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* HERO FIGHTER ROSTER BANNER */}
+          <section className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12">
+            <div className="bg-cream border-[3px] border-ink rounded-3xl p-6 sm:p-10 shadow-rosterLg scrapbook-dots relative">
+              <div className="flex items-center justify-between gap-3 mb-4">
+                <span className="roster-tag-slant inline-block bg-sakura-300 text-ink font-mono text-xs font-bold uppercase px-3.5 py-1 border-2 border-ink">
+                  CAMINHO DE DESCOBERTAS • DIA {CONFIG_MAYA.diaAniversario}
+                </span>
+                <HiddenFaceButton
+                  faceId="face-1"
+                  foundSet={foundFaces}
+                  onDiscover={handleDiscoverFace}
+                />
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div className="lg:col-span-8 space-y-4">
+                  <h1 className="font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-ink leading-[1.02]">
+                    {CONFIG_MAYA.nome} — Edição de Aniversário{" "}
+                    <span className="text-sakura-600">#{CONFIG_MAYA.diaAniversario}</span>
+                  </h1>
+                  <p className="text-base sm:text-lg text-graphite leading-relaxed max-w-2xl">
+                    Primeiro textinho do dia: Tem várias etapas para você passar, leia com carinho, quero ver sua reação em call. É sério, demorou muito para fazer!!
+                  </p>
+                </div>
+
+                {/* Roster Number Tiles */}
+                <div className="lg:col-span-4 grid grid-cols-3 gap-2.5">
+                  {[
+                    { num: "01", txt: "MARIN" },
+                    { num: "02", txt: "BOLOS" },
+                    { num: "03", txt: "ANRAN" },
+                    { num: "04", txt: "JUNO" },
+                    { num: "05", txt: "MERCY" },
+                    { num: "23", txt: "MAYA" },
+                  ].map((tile) => (
+                    <div
+                      key={tile.num}
+                      className="rounded-2xl bg-white border-2 border-ink p-3 text-center shadow-rosterSm"
+                    >
+                      <p className="font-display text-xl font-extrabold text-sakura-600 leading-none">
+                        {tile.num}
+                      </p>
+                      <p className="font-mono text-[10px] font-bold text-ink mt-1">
+                        {tile.txt}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* WELCOME VIDEO */}
+          <WelcomeVideoSection onVideoPlayStateChange={handleVideoPlayStateChange} />
+
+          {/* STATION 1: FALLEN LETTER */}
+          <FallenLetterStation
+            onBurstConfetti={triggerConfetti}
+            onDiscoverFace={handleDiscoverFace}
+          />
+
+          {/* STATION 2: OCEAN SHELL (ARIEL) */}
+          <OceanShellStation
+            onTriggerBubbles={() => setBubbleBurstId((b) => b + 1)}
+            onDiscoverFace={handleDiscoverFace}
+          />
+
+          {/* STATION 3: MARIN KITAGAWA & FRAGRANT FLOWER */}
+          <MarinAndBakeryStation
+            onBurstConfetti={triggerConfetti}
+            onDiscoverFace={handleDiscoverFace}
+          />
+
+          {/* STATION 4: OVERWATCH ROSTER + JUNO MINIGAME */}
+          <OverwatchArenaAndJunoGame
+            onBurstConfetti={triggerConfetti}
+            onDiscoverFace={handleDiscoverFace}
+          />
+
+          {/* STATION 5: 2 MORE MINIGAMES (MEMORY + CATCH SWEETS) */}
+          <ExtraMiniGamesStation
+            onBurstConfetti={triggerConfetti}
+            onDiscoverFace={handleDiscoverFace}
+          />
+
+          {/* STATION 6: VAULT WITH PASSWORD "23" */}
+          <VaultStation
+            onBurstConfetti={triggerConfetti}
+            onDiscoverFace={handleDiscoverFace}
+          />
+
+          {/* STATION 7: 3D PHOTO MURAL */}
+          <PhotoMuralStation onDiscoverFace={handleDiscoverFace} />
+
+          {/* STATION 8: DETECTIVE MODE (RIDDLES -> DISCORD -> SCRATCH CARD) */}
+          <DetectiveEasterEggSection onBurstConfetti={triggerConfetti} />
+
+          {/* LAST HIDDEN FACE (#8) IN FOOTER */}
+          <footer className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-14">
+            <div className="bg-cream border-[2.5px] border-ink rounded-3xl p-6 shadow-rosterSm flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div>
+                <p className="font-display font-extrabold text-lg text-ink">
+                  Feito especialmente para a Maya • Dia {CONFIG_MAYA.diaAniversario}
+                </p>
+                <p className="text-xs sm:text-sm text-graphite font-mono">
+                  Trilha: {CONFIG_MAYA.musicTitle} • Carinhas achadas: {foundFaces.length}/8
+                </p>
+              </div>
+              <div className="flex items-center gap-3">
+                <HiddenFaceButton
+                  faceId="face-8"
+                  foundSet={foundFaces}
+                  onDiscover={handleDiscoverFace}
+                />
+                <a
+                  href="#boas-vindas"
+                  className="px-4 py-2 rounded-xl bg-sakura-200 hover:bg-sakura-300 border-2 border-ink font-mono text-xs font-bold text-ink"
+                >
+                  Voltar ao topo ↑
+                </a>
+              </div>
+            </div>
+          </footer>
+
+          {/* Floating Music Control */}
+          <FloatingMusicControl
+            isPlaying={isMusicPlaying}
+            onToggle={handleToggleMusic}
+            audioError={audioError}
+            foundCount={foundFaces.length}
+            onOpenQuickHelp={() => setShowHelpModal(true)}
+          />
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
