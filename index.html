@@ -218,11 +218,11 @@
       // Mídia local (para GitHub Pages, coloque os arquivos na mesma pasta do index.html)
       musicUrl: "./nicole-kidman.mp3",
       musicTitle: "Nicole Kidman — ADÉLA",
-      welcomeVideoUrl: "https://youtube.com/embed/EG0GBTgA9As",
+      welcomeVideoUrl: "https://www.youtube.com/embed/EG0GBTgA9As",
       welcomeVideoLabel: "Vídeo de Boas-Vindas Especial",
       welcomeVideoFallbackNote:
         "...",
-
+        
       // Imagens reais (com fallback ilustrado automático caso o link falhe ou bloqueie hotlink)
       images: {
         marinCasual:
@@ -1179,20 +1179,10 @@
     // SEÇÃO DE ABERTURA: VÍDEO DE BOAS-VINDAS (PAUSA MÚSICA AO DAR PLAY)
     // =========================================================================
     function WelcomeVideoSection({ onVideoPlayStateChange }) {
-      const videoRef = useRef(null);
-      const [videoUnavailable, setVideoUnavailable] = useState(false);
-
-      const handlePlay = () => {
+      // URLs do YouTube precisam ser exibidas em um iframe, não em <video>.
+      // O clique no player pausa a música de fundo para evitar sobreposição.
+      const handleVideoInteraction = () => {
         onVideoPlayStateChange(true);
-      };
-
-      const handlePauseOrEnd = () => {
-        onVideoPlayStateChange(false);
-      };
-
-      const handleError = () => {
-        setVideoUnavailable(true);
-        onVideoPlayStateChange(false);
       };
 
       return (
@@ -1217,36 +1207,19 @@
               </span>
             </div>
 
-            {!videoUnavailable ? (
-              <div className="rounded-2xl overflow-hidden border-[2.5px] border-ink bg-ink relative aspect-video">
-                <video
-                  ref={videoRef}
-                  src={CONFIG_MAYA.welcomeVideoUrl}
-                  controls
-                  playsInline
-                  preload="metadata"
-                  onPlay={handlePlay}
-                  onPause={handlePauseOrEnd}
-                  onEnded={handlePauseOrEnd}
-                  onError={handleError}
-                  className="w-full h-full object-cover"
-                >
-                  Seu navegador não suporta reprodução de vídeo HTML5.
-                </video>
-              </div>
-            ) : (
-              <div className="rounded-2xl border-[2.5px] border-dashed border-ink bg-sakura-100/80 p-6 sm:p-8 text-center">
-                <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-white border-2 border-ink flex items-center justify-center font-mono text-lg font-bold shadow-rosterSm">
-                  ▶
-                </div>
-                <p className="font-display text-xl font-bold text-ink">
-                  Player de Boas-Vindas Pronto ({CONFIG_MAYA.welcomeVideoUrl})
-                </p>
-                <p className="mt-2 text-sm sm:text-base text-graphite max-w-xl mx-auto">
-                  {CONFIG_MAYA.welcomeVideoFallbackNote}
-                </p>
-              </div>
-            )}
+            <div className="rounded-2xl overflow-hidden border-[2.5px] border-ink bg-ink relative aspect-video">
+              <iframe
+                src={CONFIG_MAYA.welcomeVideoUrl + "?rel=0&playsinline=1"}
+                title={CONFIG_MAYA.welcomeVideoLabel}
+                className="absolute inset-0 w-full h-full"
+                style={{ border: 0 }}
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                onPointerDown={handleVideoInteraction}
+              />
+            </div>
           </div>
         </section>
       );
